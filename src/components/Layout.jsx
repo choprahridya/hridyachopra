@@ -1,9 +1,13 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
 import { useContent } from '../content'
 import Ripples from './Ripples'
 import WaterBackground from './WaterBackground'
 import HeartIntro from './HeartIntro'
+import Optional from './Optional'
+
+// footer flower shares the three.js chunk with the hero
+const SteelBloom = lazy(() => import('./SteelBloom'))
 
 const INTRO_KEY = 'hc-intro-seen'
 const seen = () => { try { return sessionStorage.getItem(INTRO_KEY) === '1' } catch { return false } }
@@ -42,10 +46,9 @@ export default function Layout() {
       {intro && <HeartIntro onDone={endIntro} />}
       <a className="skip" href="#main">Skip to content</a>
       <header className={`nav ${darkHero && overHero ? 'nav--dark' : ''}`}>
-        <Link to="/" className={`nav__name ${onHome ? '' : 'nav__name--full'}`} aria-label={`${site.identity.name} — home`}>
-          {onHome
-            ? <em>{[first, ...rest].map((w) => w[0]).join('')}</em>
-            : <em>{[first, ...rest].join('').toLowerCase()}</em>}
+        {/* initials ("HC") on every page */}
+        <Link to="/" className="nav__name" aria-label={`${site.identity.name} — home`}>
+          <em>{[first, ...rest].map((w) => w[0]).join('')}</em>
         </Link>
         <nav aria-label="Primary">
           <NavLink to="/work">Work</NavLink>
@@ -57,14 +60,8 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="footer">
-        {settings.variants.background === 'waterHero' && <WaterBackground contained />}
+        <Optional><Suspense fallback={null}><SteelBloom variant="footer" /></Suspense></Optional>
         <span>© {new Date().getFullYear()} {site.identity.name}</span>
-        <nav aria-label="Footer">
-          <Link to="/">Home</Link>
-          <Link to="/work">Work</Link>
-          <Link to="/about">About</Link>
-          {resume && <a href={resume} download={resumeName}>Resume</a>}
-        </nav>
       </footer>
     </>
   )

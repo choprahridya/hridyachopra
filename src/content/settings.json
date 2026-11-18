@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
   "colors": {
-    "bg": "#13285A",
-    "surface": "#1B3469",
+    "bg": "#0A1633",
+    "surface": "#111F42",
     "ink": "#EEF3FB",
     "muted": "#A9BADB",
     "accent": "#C6D6F5",
-    "accentSoft": "#23407A",
-    "line": "#2E4A82"
+    "accentSoft": "#172B57",
+    "line": "#1F3463"
   },
   "type": {
     "heroMinRem": 3.1,
@@ -30,6 +30,6 @@
     "workPreview": "cursor",
     "ripples": "on",
     "background": "waterHero",
-    "intro": "heart"
+    "intro": "none"
   }
 }

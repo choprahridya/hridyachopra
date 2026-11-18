@@ -1,14 +1,14 @@
 /* Fallback values; accepted settings are applied from content/settings.json */
 :root {
-  --c-bg: #13285A;
-  --c-surface: #1B3469;
+  --c-bg: #0A1633;
+  --c-surface: #111F42;
   --c-ink: #EEF3FB;
   --c-muted: #A9BADB;
   --c-accent: #C6D6F5;
-  --c-accentSoft: #23407A;
-  --c-line: #2E4A82;
-  --f-display: 'Playfair Display', Georgia, serif;
-  --f-body: 'Instrument Sans', system-ui, sans-serif;
+  --c-accentSoft: #172B57;
+  --c-line: #1F3463;
+  --f-display: 'Inter Tight', system-ui, sans-serif;
+  --f-body: 'Inter Tight', system-ui, sans-serif;
   --hero-size: clamp(3.1rem, 8.4vw, 7rem);
   --max-w: 1180px;
   --gutter: clamp(20px, 4vw, 48px);
@@ -299,8 +299,8 @@ p { margin: 0; }
    headings 32/48 serif, timeline titles 22/33, body 16/26, small 13px, dates 12px caps,
    4px quote rule, 2px timeline line with 12px dots, 2px-bordered caps tags. */
 .ab {
-  --f-display: 'DM Serif Display', Georgia, serif;
-  --f-body: 'DM Sans', system-ui, sans-serif;
+  --f-display: 'Inter Tight', system-ui, sans-serif; /* one font across the site */
+  --f-body: 'Inter Tight', system-ui, sans-serif;
   font-family: var(--f-body);
   --ab-pad: 32px;
   --ab-rule: color-mix(in srgb, var(--c-accent) 45%, var(--c-bg));
@@ -458,7 +458,7 @@ p { margin: 0; }
 /* ---------- Home hero variant: dark editorial (HeroEditorial) ----------
    Full-bleed black lit with midnight blue. It runs up under the sticky nav (which turns light while over
    it, .nav--dark) and fades into the page background at the bottom, so it flows into the rest of the site.
-   Type and links are the site's own: Playfair italic name, Instrument Sans text, .textlink. */
+   Type and links are the site's own: Inter Tight throughout, .textlink. */
 .hero-e {
   --e-ink: #F4F7FC; --e-muted: #C9D6F0;
   --nav-h: 62px;
@@ -524,7 +524,7 @@ html[data-intro="playing"] main *, html[data-intro="playing"] main *::before { a
 
 /* ---------- Whole site in cyanotype blue (owner's sun prints) ----------
    Colours come from settings.json: deep Prussian blue page, paper-white text; the footer a step darker. */
-:root { --dk-0: #0C1B40; }
+:root { --dk-0: #070F26; }
 .closing { background: none; }
 .closing__title em { background: linear-gradient(100deg, #F3F8FE 10%, #A9C3FF 60%, #7FA2F5); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em; }
 .footer { background: var(--dk-0); }
@@ -540,8 +540,51 @@ html[data-intro="playing"] main *, html[data-intro="playing"] main *::before { a
 .hero-e__inner { position: relative; z-index: 1; }
 
 /* 3D steel bloom hero (SteelBloom) */
-.hero-e:has(.steel-bloom), .hero-e { background: linear-gradient(180deg, #020309, #060c24 55%, #13285A); }
+.hero-e:has(.steel-bloom), .hero-e { background: linear-gradient(180deg, #020309, #060c24 55%, #0A1633); }
 .steel-bloom { position: absolute; inset: 0; z-index: -1; opacity: 0; animation: fade 1.2s 0.1s ease-out forwards; }
 .steel-bloom canvas { display: block; width: 100%; height: 100%; }
 .hero-e::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--c-bg)); }
 @media (max-width: 860px) { .hero-e { padding-bottom: min(100vw, 460px); } }
+
+
+/* Hero text lines up with "HC" in the nav (full width instead of the centred column) */
+.hero-e__inner { max-width: none; }
+
+/* Headline font: Inter Tight, upright and tight like a clean grotesk */
+.hero-e__title { font-style: normal; font-weight: 400; letter-spacing: -0.045em; line-height: 0.95; }
+.hero-e__first { padding-right: 0; }
+.hero-e__statement { letter-spacing: -0.02em; }
+.h1, .h2, .h3 { letter-spacing: -0.03em; }
+.nav__name { letter-spacing: -0.02em; }
+.row__label, .c3d__title { font-style: normal; letter-spacing: -0.02em; }
+
+/* ---------- Footer: a small garden of the steel flowers (SteelBloom variant="footer") ----------
+   Replaces the water shimmer. Copyright and links sit at the top; a row of tiny flowers on stems of
+   different heights fills the full width below them. The top fades into the page so there's no seam. */
+.footer { min-height: clamp(150px, 12vw, 190px); padding-top: 20px; align-items: flex-start; align-content: flex-start; background: linear-gradient(#0A1633, #070F26 45%, #050A1C); border-top: 0; }
+.footer > span { position: relative; z-index: 2; }
+.steel-bloom--footer { animation-duration: 1.6s; }
+.steel-bloom--footer::before { content: ''; position: absolute; inset: 0 0 auto; height: 25%; z-index: 1; pointer-events: none; background: linear-gradient(var(--c-bg), transparent); }
+@media (max-width: 640px) {
+  .footer { min-height: 150px; padding-top: 16px; }
+}
+
+/* Tighter ending (owner: "reduce the space a lot more"): About teaser → Let's talk → footer sit close */
+.teaser { padding-bottom: clamp(32px, 4vw, 48px); }
+.closing { padding-block: clamp(32px, 4vw, 48px) 28px; gap: 20px; }
+.footer { min-height: clamp(130px, 10vw, 160px); padding-top: 12px; }
+@media (max-width: 640px) { .footer { min-height: 130px; } }
+
+/* Hero text after the owner's earlier layout: small "Hi, I'm", big bold name with an accent full stop,
+   role line, quieter statement, one link. No repeated "UX design" label. */
+.hero-e__hi { font-size: clamp(1rem, 1.3vw, 1.2rem); color: var(--e-muted); margin: 0 0 -4px; opacity: 0; animation: fade 0.9s 0.05s var(--ease-out) forwards; }
+.hero-e__title { font-weight: 600; letter-spacing: -0.055em; line-height: 0.92; }
+.hero-e__dot { color: #8FB0FF; }
+.hero-e__about { display: grid; gap: 6px; margin-top: 10px; opacity: 0; animation: fade 0.9s 0.42s var(--ease-out) forwards; }
+.hero-e__role { font-size: clamp(1.15rem, 1.6vw, 1.45rem); color: var(--e-ink); letter-spacing: -0.01em; }
+.hero-e__about .hero-e__note { font-size: clamp(1rem, 1.3vw, 1.2rem); opacity: 1; animation: none; max-width: none; }
+.hero-e__links { margin-top: 12px; }
+.hero-e__links .textlink { font-size: 1.05rem; font-weight: 500; }
+
+/* Content runs margin to margin: same side margins as the nav ("HC" … "Resume"), no centred column */
+.wrap { max-width: none; }

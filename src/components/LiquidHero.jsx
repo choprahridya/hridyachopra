@@ -104,7 +104,7 @@ export default function LiquidHero() {
     g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW)
     g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0)
 
-    const hex = (getComputedStyle(document.documentElement).getPropertyValue('--c-bg').trim() || '#13285A').replace('#', '')
+    const hex = (getComputedStyle(document.documentElement).getPropertyValue('--c-bg').trim() || '#0A1633').replace('#', '')
     g.useProgram(draw)
     g.uniform3f(U(draw, 'uBg'), ...[0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255))
 

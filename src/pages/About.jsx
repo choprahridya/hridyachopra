@@ -1,15 +1,10 @@
 import { Link } from 'react-router-dom'
-import '@fontsource/dm-serif-display/400.css'
-import '@fontsource/dm-sans/400.css'
-import '@fontsource/dm-sans/400-italic.css'
-import '@fontsource/dm-sans/700.css'
-import '@fontsource/dm-sans/800.css'
 import { useContent } from '../content'
 import { Reveal, Copy, MediaSlot, usePageMeta } from '../components/bits'
 
 // Layout, type scale, spacing and block-level fade-up follow the owner's earlier
 // About page (hridyachopra.vercel.app/about), measured at 1440 and 375 wide,
-// including its fonts: DM Serif Display (headings) and DM Sans (text).
+// (fonts now follow the rest of the site: Inter Tight throughout).
 const linkedinHandle = (url) => url.replace(/\/+$/, '').split('/').pop() || url
 
 export default function About() {
