@@ -12,7 +12,7 @@ export default function Work() {
         <Reveal as="p" className="lede" delay={100}>UX projects and case studies.</Reveal>
       </section>
       <section className="wrap section section--tight">
-        <ProjectGrid projects={publicProjects(site)} />
+        <ProjectGrid projects={publicProjects(site)} headingLevel={2} />
       </section>
     </>
   )

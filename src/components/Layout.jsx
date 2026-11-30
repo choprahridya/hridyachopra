@@ -47,7 +47,7 @@ export default function Layout() {
       <a className="skip" href="#main">Skip to content</a>
       <header className={`nav ${darkHero && overHero ? 'nav--dark' : ''}`}>
         {/* initials ("HC") on every page */}
-        <Link to="/" className="nav__name" aria-label={`${site.identity.name} — home`}>
+        <Link to="/" className="nav__name" aria-label={`HC, ${site.identity.name} — home`}>
           <em>{[first, ...rest].map((w) => w[0]).join('')}</em>
         </Link>
         <nav aria-label="Primary">

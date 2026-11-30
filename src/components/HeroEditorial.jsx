@@ -17,10 +17,6 @@ export default function HeroEditorial({ identity, home }) {
   return (
     <section className="hero-e" aria-label="Introduction">
       <Optional><Suspense fallback={null}><SteelBloom /></Suspense></Optional>
-      <svg className="hero-e__waves" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M0 90 C 260 40, 520 130, 780 92 S 1240 40, 1440 70" />
-        <path d="M0 120 C 300 80, 560 150, 860 118 S 1260 80, 1440 104" />
-      </svg>
 
       <div className="hero-e__inner wrap">
         <p className="hero-e__hi">Hi, I’m</p>

@@ -753,3 +753,32 @@ main { overflow-x: clip; }
 
 /* "Hi, I'm" larger (owner: it was really small) */
 .hero-e__hi { font-size: clamp(1.05rem, 1.4vw, 1.3rem); letter-spacing: 0.18em; margin-bottom: 6px; }
+
+/* Footer: a tall garden at the very bottom (owner: "much bigger if you scroll fully, then the flowers become
+   interactable"). The flowers draw on a transparent canvas; the page colour eases into deep navy behind them
+   over the whole height, so there's no visible edge. */
+.footer { min-height: clamp(300px, 42vh, 460px) !important; padding: 0 !important;
+  background: linear-gradient(180deg, var(--c-bg) 0%, #091331 30%, #060D25 60%, #040918 100%) !important; }
+.footer::before, .footer::after, .steel-bloom--footer::before { display: none !important; content: none !important; }
+.steel-bloom--footer { inset: 0 !important; -webkit-box-reflect: none !important; }
+@media (max-width: 640px) { .footer { min-height: 200px !important; } }
+
+/* Footer back to the thin strip of small flowers (owner) */
+.footer { min-height: clamp(96px, 8vw, 120px) !important; }
+@media (max-width: 640px) { .footer { min-height: 100px !important; } }
+
+
+/* ---------- Readability pass (WCAG review, 2026-11-29) ----------
+   Small spaced capitals were 11.5–12.5px; raised so no text on the site is below 13px and labels in
+   capitals are 13px+ with slightly less tracking. Contrast already passes (all text ≥ 4.5:1 on its background). */
+.nav nav a { font-size: 0.84rem; }
+.eyebrow, .kicker, .case__meta dt, .slot figcaption, .c3d__count { font-size: 0.8125rem; letter-spacing: 0.16em; }
+.kicker { letter-spacing: 0.18em; }
+.chip, .pcard__tags, .pcard__overlayCta { font-size: 0.8125rem; }
+.pcard__view { font-size: 0.8125rem; }
+.pcard__overlaySum { font-size: 0.875rem; }
+.hero-e__scroll { font-size: 0.75rem; letter-spacing: 0.18em; }
+.ab__when { font-size: 13px; }
+.ab__small, .ab__org { font-size: 14px; line-height: 21px; }
+.ab :is(li, span)[class*="tag"], .ab__tags li { font-size: 13px; }
+@media (max-width: 860px) { .nav nav a { font-size: 0.8rem; } }

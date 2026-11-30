@@ -5,7 +5,9 @@ import { Reveal, MediaSlot } from './bits'
 // Card format adapted from a reference work page (pramitranjan-portfolio.vercel.app/work); colours and type are this site's.
 // Hover / keyboard focus (from the owner's earlier site): the card lifts with an accent border, an optional
 // second image fades in, and a dark gradient reveals tags, the summary and "View case study →".
-export default function ProjectGrid({ projects }) {
+// headingLevel: card titles are h3 under a section's h2 (Home), h2 directly under the page h1 (Work)
+export default function ProjectGrid({ projects, headingLevel = 3 }) {
+  const H = `h${headingLevel}`
   return (
     <ul className="pgrid">
       {projects.map((p, i) => (
@@ -22,7 +24,7 @@ export default function ProjectGrid({ projects }) {
                 <span className="pcard__overlayCta">View case study <span>→</span></span>
               </div>
             </div>
-            <h3 className={`pcard__title ${p.scaffold ? 'is-draft' : ''}`}>{p.title}</h3>
+            <H className={`pcard__title ${p.scaffold ? 'is-draft' : ''}`}>{p.title}</H>
             <span className="pcard__arrow" aria-hidden="true">→</span>
             <p className={`pcard__sum ${p.scaffold ? 'is-draft' : ''}`}>{p.summary}</p>
             <div className="pcard__foot">

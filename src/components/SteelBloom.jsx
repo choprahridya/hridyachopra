@@ -82,14 +82,14 @@ export default function SteelBloom({ variant = 'hero' }) {
     const host = ref.current
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let renderer
-    try { renderer = new THREE.WebGLRenderer({ antialias: corner, alpha: corner, powerPreference: 'high-performance' }) } catch { return }
+    try { renderer = new THREE.WebGLRenderer({ antialias: corner || footer, alpha: corner || footer, powerPreference: 'high-performance' }) } catch { return }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.05
     host.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
-    if (!corner) scene.background = skyTexture(footer
+    if (!corner && !footer) scene.background = skyTexture(footer
       ? [[0, '#0A1633'], [0.45, '#070F26'], [1, '#050A1C']]
       : [[0, '#020309'], [0.55, '#060c24'], [1, '#0A1633']])
     const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100)
@@ -165,7 +165,7 @@ export default function SteelBloom({ variant = 'hero' }) {
         const stem = new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 24, 0.022, 6, false), M.steel)
         f.place.add(stem)
         f.h = h; f.tilt = (Math.random() - 0.5) * 0.24; f.yaw = (Math.random() - 0.5) * 0.6
-        f.size = 0.75 + Math.random() * 0.45; f.jx = (Math.random() - 0.5) * 0.5
+        f.size = 0.75 + Math.random() * 0.45; f.hover = 0; f.jx = (Math.random() - 0.5) * 0.5
         garden.push(f)
       }
     }
@@ -201,7 +201,7 @@ export default function SteelBloom({ variant = 'hero' }) {
         s = Math.min(s, slot * 0.5)
         garden.forEach((f, i) => {
           const sc = s * f.size
-          f.place.scale.setScalar(sc)
+          f.place.scale.setScalar(sc); f.base = sc
           const z = (i % 2) * -0.4
           const x = -halfW + margin + slot * i + f.jx * slot * 0.2
           f.place.position.set(x, -halfH - 0.02 + f.h * sc, z)
@@ -235,8 +235,14 @@ export default function SteelBloom({ variant = 'hero' }) {
 
       for (const f of flowers) {
         if (footer) {
-          f.lean.rotation.x = 0.85 + f.tilt - ptr.sy * 0.06
-          f.lean.rotation.z = -ptr.sx * 0.08 + Math.sin(t * 0.6 + f.phase) * 0.05
+          // flowers under the cursor grow a little, lift their heads toward you and open further
+          f.place.getWorldPosition(v).project(camera)
+          const dx = (v.x - ptr.x) * camera.aspect
+          const want = Math.exp(-(dx * dx) / 0.06) * ptr.act
+          f.hover += (want - f.hover) * Math.min(1, dt * 5)
+          if (f.base) f.place.scale.setScalar(f.base * (1 + 0.32 * f.hover))
+          f.lean.rotation.x = 0.85 + f.tilt - ptr.sy * 0.06 - f.hover * 0.25
+          f.lean.rotation.z = -ptr.sx * 0.08 + Math.sin(t * 0.6 + f.phase) * 0.05 + Math.sign(dx) * f.hover * 0.12
           f.place.rotation.z = Math.sin(t * 0.45 + f.phase) * 0.025
           f.spin.rotation.y = f.yaw + t * 0.06
         } else {
@@ -253,12 +259,12 @@ export default function SteelBloom({ variant = 'hero' }) {
         // petals whose tip is near the pointer open a little further
         p.hinge.localToWorld(v.copy(p.tip)).project(camera)
         const d = Math.hypot((v.x - ptr.x) * camera.aspect, v.y - ptr.y)
-        const want = Math.exp(-(d * d) / (footer ? 0.012 : 0.035)) * ptr.act
+        const want = Math.exp(-(d * d) / (footer ? 0.05 : 0.035)) * ptr.act
         p.push += (want - p.push) * Math.min(1, dt * 5)
-        p.hinge.rotation.x = mix(p.ring.closed, p.ring.open, e) + Math.sin(t * 0.8 + p.phase) * 0.025 + p.push * 0.32
+        p.hinge.rotation.x = mix(p.ring.closed, p.ring.open, e) + Math.sin(t * 0.8 + p.phase) * 0.025 + p.push * (footer ? 0.5 : 0.32)
       }
       stars.rotation.y = Math.sin(t * 0.02) * 0.05
-      if (corner) renderer.render(scene, camera); else composer.render()
+      if (corner || footer) renderer.render(scene, camera); else composer.render()
       if (reduced) cancelAnimationFrame(raf)
     }
     const run = () => { cancelAnimationFrame(raf); if (visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame) } }
