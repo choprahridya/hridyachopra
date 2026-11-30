@@ -763,9 +763,9 @@ main { overflow-x: clip; }
 .steel-bloom--footer { inset: 0 !important; -webkit-box-reflect: none !important; }
 @media (max-width: 640px) { .footer { min-height: 200px !important; } }
 
-/* Footer back to the thin strip of small flowers (owner) */
-.footer { min-height: clamp(96px, 8vw, 120px) !important; }
-@media (max-width: 640px) { .footer { min-height: 100px !important; } }
+/* Footer: the thin strip of small flowers, scaled up 40% (owner) */
+.footer { min-height: clamp(134px, 11.2vw, 168px) !important; }
+@media (max-width: 640px) { .footer { min-height: 140px !important; } }
 
 
 /* ---------- Readability pass (WCAG review, 2026-11-29) ----------
@@ -782,3 +782,64 @@ main { overflow-x: clip; }
 .ab__small, .ab__org { font-size: 14px; line-height: 21px; }
 .ab :is(li, span)[class*="tag"], .ab__tags li { font-size: 13px; }
 @media (max-width: 860px) { .nav nav a { font-size: 0.8rem; } }
+
+/* All text pure white (owner) */
+:root { --c-ink: #FFFFFF; --c-muted: #FFFFFF; --c-accent: #FFFFFF; --acc: #FFFFFF; --acc-2: #FFFFFF; }
+.hero-e { --e-ink: #FFFFFF; --e-muted: #FFFFFF; }
+body, .nav nav a, .nav--dark nav a, .hero-e__dot, .accent-dot, .closing__title em, .hero-e__statement em, .h2--light em,
+.chip, .taglist li, .pcard__title, .pcard__sum, .pcard__tags, .closing__line, .about-t__p, .hero-e__role + .hero-e__statement,
+.hero-e__scroll, .kicker, .eyebrow, .ab__when, .ab__org, .ab__tags li { color: #FFFFFF; }
+
+/* ---------- Project cards: clearer at rest, clean hover (owner: visibility, border, let images breathe) ----------
+   Rest: a lighter card with a visible border; the image sits inset with its own margin and rounded corners.
+   Hover / keyboard focus: the card lifts, the border brightens and the arrow moves. The old dark overlay that
+   covered the image on hover is gone, so the image stays fully visible. */
+.pcard { background: #13244c !important; border: 1px solid rgba(255, 255, 255, 0.24) !important; border-radius: 18px !important;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease; }
+.pcard__media { margin: 12px 12px 0; border-radius: 12px !important; overflow: hidden; background: #0B1736; }
+.pcard__media .slot, .pcard__media .media__frame { border-radius: 12px !important; }
+.pcard__overlay { display: none !important; }
+.pcard__title { margin-top: 16px; }
+@media (hover: hover) {
+  .pcard:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.7) !important; background: #182b58 !important; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+}
+.pcard:focus-visible { transform: translateY(-4px); border-color: #FFFFFF !important; background: #182b58 !important; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+.pcard:hover .pcard__arrow, .pcard:focus-visible .pcard__arrow { background: #FFFFFF; color: #0A1633; border-color: #FFFFFF; }
+.pcard__arrow { top: auto !important; bottom: 18px; right: 18px; }
+
+/* Email and LinkedIn under "Let's talk" larger (owner: they were very small) */
+.closing__links { gap: 36px; }
+.closing__links .textlink { font-size: clamp(1.15rem, 1.5vw, 1.4rem); font-weight: 500; }
+
+/* ---------- Project card hover after the owner's reference (pramitranjan-portfolio) ----------
+   Rest: inset image, title, summary, "VIEW →" and the tags in spaced capitals.
+   Hover / focus: bright border; the text panel slides up over the bottom of the image and swaps to the tags,
+   a short rule and the project's problem line. Nothing covers the image at rest. */
+.pcard__arrow, .chip { display: none !important; }
+.pcard__body { position: relative; z-index: 1; display: grid; padding: 16px 20px 20px; background: inherit; flex: 1; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pcard__title { margin: 0 0 10px !important; font-size: 1.15rem; }
+.pcard__layers { display: grid; }
+.pcard__rest, .pcard__hover { grid-area: 1 / 1; transition: opacity 0.25s ease; }
+.pcard__sum { margin: 0 0 18px !important; }
+.pcard__foot { margin: 0 !important; display: flex !important; justify-content: space-between !important; align-items: baseline; gap: 12px; }
+.pcard__view { display: inline-flex !important; gap: 8px; font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; color: #FFFFFF; }
+.pcard__view span { transition: transform 0.2s ease; }
+.pcard__tags { display: block !important; font-size: 0.8125rem !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: #FFFFFF; opacity: 0.85; text-align: right; }
+.pcard__hover { opacity: 0; }
+.pcard__kicker { font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: #FFFFFF; margin-bottom: 12px; }
+.pcard__rule { display: block; width: 28px; height: 1px; background: #FFFFFF; margin-bottom: 14px; }
+.pcard__more { font-size: 0.95rem; line-height: 1.6; color: #FFFFFF; }
+.pcard__media { position: relative; z-index: 0; }
+@media (hover: hover) {
+  .pcard:hover .pcard__body { transform: translateY(-56px); }
+  .pcard:hover .pcard__rest { opacity: 0; }
+  .pcard:hover .pcard__hover { opacity: 1; }
+  .pcard:hover { transform: none !important; border-color: #FFFFFF !important; }
+}
+.pcard:focus-visible .pcard__body { transform: translateY(-56px); }
+.pcard:focus-visible .pcard__rest { opacity: 0; }
+.pcard:focus-visible .pcard__hover { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .pcard__body { transition: none; } }
+/* stronger card border (owner: too thin and low contrast) */
+.pcard { border: 2px solid rgba(255, 255, 255, 0.55) !important; }
+@media (hover: hover) { .pcard:hover { border-color: #FFFFFF !important; } }

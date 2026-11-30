@@ -196,7 +196,7 @@ export default function SteelBloom({ variant = 'hero' }) {
       if (footer) {
         // keep the whole row inside the screen: the end flowers' petals (reach ~1.25 × scale) stay in view
         let s = Math.min(((halfW * 2) / garden.length) * 0.42, halfH * 0.36)
-        const margin = s * 1.2 * 1.3
+        const margin = s * 0.95 // row runs edge to edge: the end flowers' petals reach the sides
         const slot = (halfW * 2 - margin * 2) / Math.max(1, garden.length - 1)
         s = Math.min(s, slot * 0.5)
         garden.forEach((f, i) => {

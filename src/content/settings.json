@@ -3,9 +3,9 @@
   "colors": {
     "bg": "#0A1633",
     "surface": "#111F42",
-    "ink": "#EEF3FB",
-    "muted": "#D9E3F7",
-    "accent": "#E6EDFF",
+    "ink": "#FFFFFF",
+    "muted": "#FFFFFF",
+    "accent": "#FFFFFF",
     "accentSoft": "#172B57",
     "line": "#1F3463"
   },

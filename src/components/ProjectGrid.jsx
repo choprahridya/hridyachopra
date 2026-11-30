@@ -6,6 +6,9 @@ import { Reveal, MediaSlot } from './bits'
 // Hover / keyboard focus (from the owner's earlier site): the card lifts with an accent border, an optional
 // second image fades in, and a dark gradient reveals tags, the summary and "View case study →".
 // headingLevel: card titles are h3 under a section's h2 (Home), h2 directly under the page h1 (Work)
+// first sentence of a text block (used for the hover line)
+const firstSentence = (t) => (typeof t === 'string' ? (t.match(/^[\s\S]*?[.!?](?=\s|$)/) || [t])[0].trim() : '')
+
 export default function ProjectGrid({ projects, headingLevel = 3 }) {
   const H = `h${headingLevel}`
   return (
@@ -24,13 +27,24 @@ export default function ProjectGrid({ projects, headingLevel = 3 }) {
                 <span className="pcard__overlayCta">View case study <span>→</span></span>
               </div>
             </div>
-            <H className={`pcard__title ${p.scaffold ? 'is-draft' : ''}`}>{p.title}</H>
-            <span className="pcard__arrow" aria-hidden="true">→</span>
-            <p className={`pcard__sum ${p.scaffold ? 'is-draft' : ''}`}>{p.summary}</p>
-            <div className="pcard__foot">
-              <span className="pcard__view">View <span aria-hidden="true">→</span></span>
-              {/* chips: the project type and its year (first and last tag) */}
-              <span className="pcard__tags">{[p.tags[0], p.tags.length > 1 && p.tags[p.tags.length - 1]].filter(Boolean).map((t) => <span key={t} className="chip">{t}</span>)}</span>
+            {/* Two text layers stacked in one cell: at rest the summary and "View →" with tags; on hover the
+                panel slides up over the image and shows the tags, a short rule and the project's problem line. */}
+            <div className="pcard__body">
+              <H className={`pcard__title ${p.scaffold ? 'is-draft' : ''}`}>{p.title}</H>
+              <div className="pcard__layers">
+                <div className="pcard__rest">
+                  <p className={`pcard__sum ${p.scaffold ? 'is-draft' : ''}`}>{p.summary}</p>
+                  <div className="pcard__foot">
+                    <span className="pcard__view">View</span>
+                    <span className="pcard__tags">{p.tags.slice(0, -1).join(' · ') || p.tags.join(' · ')}</span>
+                  </div>
+                </div>
+                <div className="pcard__hover" aria-hidden="true">
+                  <p className="pcard__kicker">{p.tags.join(' · ')}</p>
+                  <span className="pcard__rule" />
+                  <p className="pcard__more">{firstSentence(p.sections?.[1]?.body) || p.summary}</p>
+                </div>
+              </div>
             </div>
           </Link>
         </Reveal>
