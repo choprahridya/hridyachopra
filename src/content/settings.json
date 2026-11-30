@@ -28,7 +28,7 @@
     "heroLayout": "editorial",
     "hero": "split",
     "workPreview": "cursor",
-    "ripples": "on",
+    "ripples": "off",
     "background": "waterHero",
     "intro": "none"
   }

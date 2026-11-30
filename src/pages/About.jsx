@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom'
 import { useContent } from '../content'
 import { Reveal, Copy, MediaSlot, usePageMeta } from '../components/bits'
+import Contact from '../components/Contact'
 
 // Layout, type scale, spacing and block-level fade-up follow the owner's earlier
 // About page (hridyachopra.vercel.app/about), measured at 1440 and 375 wide,
@@ -71,8 +71,9 @@ export default function About() {
                 {experience.map((e) => (
                   <li key={e.id}>
                     {e.dates && <p className="ab__when">{e.dates}</p>}
-                    <Copy as="h3" className="ab__title" value={e.role} />
-                    {e.org && <p className="ab__org">{e.org}</p>}
+                    {/* company first and larger, then the role */}
+                    {e.org && <h3 className="ab__company">{e.org}</h3>}
+                    <Copy as="p" className="ab__role" value={e.role} />
                     {e.description && <p className="ab__small ab__small--loose">{e.description}</p>}
                   </li>
                 ))}
@@ -89,16 +90,8 @@ export default function About() {
         </div>
       </div>
 
-      <Reveal as="section" className="ab__connect">
-        <h2 className="ab__h ab__h--connect">{about.connect.heading}</h2>
-        {about.connect.text && <p className="ab__connectText">{about.connect.text}</p>}
-        <div className="ab__connectLinks">
-          {contact.email
-            ? <a className="ab__email" href={`mailto:${contact.email}`}>{contact.email} <span aria-hidden="true">→</span></a>
-            : <p className="is-draft" data-scaffold>[Email]</p>}
-          <Link to="/work" className="textlink">View my work <span aria-hidden="true">→</span></Link>
-        </div>
-      </Reveal>
+      {/* closing: the same "Let's talk" as the Home page */}
+      <Contact />
     </div>
   )
 }

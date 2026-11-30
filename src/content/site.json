@@ -104,14 +104,14 @@
         "id": "edu-1",
         "years": "2025 – 2029",
         "title": "SCAD (Savannah College of Art and Design)",
-        "detail": "BFA UX Design · 3.77 GPA (Dean’s List)",
+        "detail": "BFA UX Design · Dean’s List",
         "hidden": false
       },
       {
         "id": "edu-2",
         "years": "2019 – 2025",
         "title": "HXLS (Heritage Xperiential Learning School)",
-        "detail": "PCM (CBSE) · Grade 12: 88%, Grade 10: 86%",
+        "detail": "PCM (CBSE)",
         "hidden": false
       }
     ],

@@ -763,9 +763,9 @@ main { overflow-x: clip; }
 .steel-bloom--footer { inset: 0 !important; -webkit-box-reflect: none !important; }
 @media (max-width: 640px) { .footer { min-height: 200px !important; } }
 
-/* Footer: the thin strip of small flowers, scaled up 40% (owner) */
-.footer { min-height: clamp(134px, 11.2vw, 168px) !important; }
-@media (max-width: 640px) { .footer { min-height: 140px !important; } }
+/* Footer: the strip of small flowers, scaled up 40% twice (owner) */
+.footer { min-height: clamp(188px, 15.7vw, 235px) !important; }
+@media (max-width: 640px) { .footer { min-height: 196px !important; } }
 
 
 /* ---------- Readability pass (WCAG review, 2026-11-29) ----------
@@ -846,3 +846,11 @@ body, .nav nav a, .nav--dark nav a, .hero-e__dot, .accent-dot, .closing__title e
 
 /* About body text larger (owner) */
 .about-t__p { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.6; max-width: 46ch; }
+
+/* ---------- About page (owner): larger body text, company above role, Let's talk at the end ---------- */
+.ab__quote { font-size: clamp(1.1rem, 1.35vw, 1.25rem); line-height: 1.65; }
+.ab__company { font-family: var(--f-display); font-weight: 500; font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.25; letter-spacing: -0.02em; color: #FFFFFF; margin: 2px 0 4px; }
+.ab__role { font-size: 1.05rem; line-height: 1.5; color: #FFFFFF; opacity: 0.9; margin-bottom: 10px; }
+.ab__small--loose { font-size: clamp(1rem, 1.2vw, 1.1rem) !important; line-height: 1.65 !important; max-width: 62ch; }
+.ab .ab__small { font-size: 1rem; line-height: 1.55; }
+.ab + .closing, .ab .closing { margin-top: clamp(24px, 4vw, 56px); }

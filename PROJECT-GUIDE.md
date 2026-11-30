@@ -240,3 +240,6 @@ Not yet: owner handover (owner performs the routine actions), Git repository, Ve
 - 2026-11-29 (owner: “get rid of the arrow, the border is too thin and low contrast”): “View” without the arrow; card border 2px at 55% white (solid white on hover). Not committed.
 - 2026-11-29 (owner): Home About body text larger (18–22px); the flower beside About removed; the “I’m currently exploring…” line under “Let’s talk.” removed. Not committed.
 - 2026-11-29 (owner: footer “edge to edge”): footer flower row now reaches the very sides of the screen (end flowers touch the edges). Not committed.
+- 2026-11-29 (owner: “remove the ripple effect”): click ripples turned off (settings variant ripples: off; Ripples.jsx kept). Not committed.
+- 2026-11-29 (owner: “scale footer by 40%” again): footer 188–235px (was 134–168px); 196px on phones. Not committed.
+- 2026-11-29 (owner, About page): About Me body text larger (18–20px); grades removed from Education (GPA and Grade 10/12 percentages; “Dean’s List” kept); Experience shows the company first and larger, then the role; experience descriptions larger (16–18px); “Want to connect?” replaced by the Home page’s “Let’s talk.” with Email and LinkedIn. Not committed.
