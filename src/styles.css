@@ -854,3 +854,11 @@ body, .nav nav a, .nav--dark nav a, .hero-e__dot, .accent-dot, .closing__title e
 .ab__small--loose { font-size: clamp(1rem, 1.2vw, 1.1rem) !important; line-height: 1.65 !important; max-width: 62ch; }
 .ab .ab__small { font-size: 1rem; line-height: 1.55; }
 .ab + .closing, .ab .closing { margin-top: clamp(24px, 4vw, 56px); }
+
+/* Skills and Tools pills: smaller, with a small hover (owner) */
+.ab__tags ul { gap: 6px; }
+.ab__tags li { padding: 5px 12px; border-width: 1px; border-color: rgba(255, 255, 255, 0.4); font-weight: 600; letter-spacing: 0.06em;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease; }
+@media (hover: hover) {
+  .ab__tags li:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.08); transform: translateY(-1px); }
+}

@@ -243,3 +243,4 @@ Not yet: owner handover (owner performs the routine actions), Git repository, Ve
 - 2026-11-29 (owner: “remove the ripple effect”): click ripples turned off (settings variant ripples: off; Ripples.jsx kept). Not committed.
 - 2026-11-29 (owner: “scale footer by 40%” again): footer 188–235px (was 134–168px); 196px on phones. Not committed.
 - 2026-11-29 (owner, About page): About Me body text larger (18–20px); grades removed from Education (GPA and Grade 10/12 percentages; “Dean’s List” kept); Experience shows the company first and larger, then the role; experience descriptions larger (16–18px); “Want to connect?” replaced by the Home page’s “Let’s talk.” with Email and LinkedIn. Not committed.
+- 2026-11-29 (owner: “make skills and tools hover small”): About Skills/Tools pills smaller (5×12px padding, 1px border) with a small hover (white border, faint fill, 1px lift). Not committed.
