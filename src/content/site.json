@@ -30,7 +30,8 @@
     "featured": [
       "xchange",
       "franklins",
-      "cogniva"
+      "cogniva",
+      "uxr250"
     ],
     "carousel": {
       "enabled": true,
@@ -545,6 +546,131 @@
           "title": "Built within ixigo’s design system",
           "body": "Screens were designed to follow ixigo’s existing design system, keeping the new flow visually and interactionally consistent with the rest of the product.",
           "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "uxr250",
+      "slug": "uxr-250-course-scheduling",
+      "format": "ux-case-study",
+      "scaffold": false,
+      "hidden": false,
+      "redirectFrom": [],
+      "title": "UXR 250: Assigned, but not aligned?",
+      "summary": "A 10-week UX research study into how first-year SCAD students receive, weigh and change their course schedules.",
+      "tags": [
+        "UX Research",
+        "SCAD",
+        "Team project"
+      ],
+      "meta": {
+        "role": "",
+        "timeline": "10 weeks",
+        "team": "Ian Lam, Pramit Ranjan, Anushka Binakiya and Hridya Chopra",
+        "context": "UXR 250 · UX Research, SCAD"
+      },
+      "cover": {
+        "src": "/media/uxr250-card.webp",
+        "alt": "Title card on bright blue: “Assigned, but not aligned?” — First-year students receive schedules before they know what fits, or what they can change.",
+        "caption": "",
+        "fit": "cover",
+        "ratio": "16 / 10",
+        "label": "Project cover"
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "",
+          "hidden": false,
+          "body": "A 10-week UX research class project exploring first-year course scheduling at SCAD. First-year students receive their schedules before they know what fits, or what they can change.",
+          "gallery": [
+            {
+              "src": "/media/uxr250-cover.webp",
+              "alt": "Title card: “Assigned, but not aligned?” First-year students receive schedules before they know what fits, or what they can change.",
+              "caption": "",
+              "fit": "contain",
+              "ratio": "2000 / 688",
+              "label": "Image"
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Schedules arrive before students know what fits",
+          "hidden": false,
+          "body": "Students receive their courses, class times and professors before they know what fits their needs.\n\nThey then have five days to keep or change an assigned schedule: SCAD’s add/drop window is five business days. In that time, students must weigh daily fit, course requirements and their future goals."
+        },
+        {
+          "id": "research",
+          "label": "Research",
+          "title": "Surveys, interviews and affinity mapping",
+          "hidden": false,
+          "body": "101 survey responses, including 50 first-year respondents. 12 team interviews covering first-year and upperclass views. 80+ data points clustered through affinity mapping.\n\nSurveys revealed patterns. Interviews explained decisions. Affinity mapping connected recurring needs."
+        },
+        {
+          "id": "findings",
+          "label": "Findings",
+          "title": "Three things the research showed",
+          "hidden": false,
+          "body": "01 · Choices were unclear. 37 of 101 respondents wanted earlier guidance on when and how to change their schedule. Make choices visible before options narrow.\n\n02 · Different questions, different sources. Students turn to the degree planner for prerequisites, advisors for schedule changes and peers for course experiences. In one interview, a student used the degree planner for prerequisites and peers for course-order advice. Connect reliable advice to each student’s concern.\n\n03 · Timing shapes what a course unlocks. 67% of upperclass respondents (34 of 51) wanted sequencing guidance earlier: skills lead to portfolio confidence, which leads to future opportunities.",
+          "gallery": [
+            {
+              "src": "/media/uxr250-finding-1.webp",
+              "alt": "Finding 01, Choices were unclear: 37 of 101 respondents wanted earlier guidance on when and how to change. Make choices visible before options narrow.",
+              "caption": "",
+              "fit": "contain",
+              "ratio": "2000 / 586",
+              "label": "Image"
+            }
+          ]
+        },
+        {
+          "id": "journeys",
+          "label": "Journey maps",
+          "title": "When guidance becomes useful",
+          "hidden": false,
+          "body": "Team research artifacts. First-years need clear choices; upperclass students need flexible course plans.",
+          "gallery": [
+            {
+              "src": "/media/uxr250-journey-first-year.webp",
+              "alt": "First-year journey map across awareness, consideration, acquisition, service and loyalty: students open the schedule and assume it’s set, check reviews and ask friends, keep the schedule, work out the real workload, and get ready for next quarter. Pain points include no reason given for classes, scattered information, change depending on who you know, the real schedule only visible after the quarter begins, and sequencing that matters in hindsight.",
+              "caption": "",
+              "fit": "contain",
+              "ratio": "2000 / 1288",
+              "label": "Image"
+            },
+            {
+              "src": "/media/uxr250-journey-upperclass.webp",
+              "alt": "Upperclassmen journey map: students build a quarter-by-quarter plan, check reviews, register the second sections open, juggle classes, jobs and clubs, and move courses off the guide. Pain points include advisors giving conflicting answers, ratings that don’t predict fit, sections filling fast, hard classes stacking up, and following the guide backfiring.",
+              "caption": "",
+              "fit": "contain",
+              "ratio": "2000 / 1156",
+              "label": "Image"
+            }
+          ]
+        },
+        {
+          "id": "hmw",
+          "label": "How might we",
+          "title": "Help first-year SCAD students shape schedules that support their needs, academic progress and future goals?",
+          "hidden": false,
+          "body": ""
+        },
+        {
+          "id": "recommendations",
+          "label": "Recommendations",
+          "title": "From findings to recommendations",
+          "hidden": false,
+          "body": "01 · Show choices: show change options and deadlines.\n\n02 · Connect advice: bring trusted sources of advice together.\n\n03 · Show what’s next: explain skills, prerequisites and future opportunities."
+        },
+        {
+          "id": "outcome",
+          "label": "Outcome",
+          "title": "A brief for earlier, more useful guidance",
+          "hidden": false,
+          "body": "The study reframed scheduling support around understanding choices, finding trusted advice and seeing what courses unlock.\n\nThe directions remain untested. Next steps: include students who took no action, and test whether guidance helps students explain a scheduling decision."
         }
       ]
     }
