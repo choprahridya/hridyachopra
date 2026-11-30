@@ -1,6 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import Optional from '../components/Optional'
 import { useContent, featuredProjects, publicProjects } from '../content'
 import ProjectGrid from '../components/ProjectGrid'
 import { Reveal, Copy, usePageMeta } from '../components/bits'
@@ -8,8 +7,6 @@ import Contact from '../components/Contact'
 import Carousel3D from '../components/Carousel3D'
 import WaterBackground from '../components/WaterBackground'
 import HeroEditorial from '../components/HeroEditorial'
-
-const SteelBloom = lazy(() => import('../components/SteelBloom'))
 
 export default function Home() {
   // "Let's talk" in the nav links to /#contact: scroll there once the page has rendered
@@ -79,7 +76,6 @@ export default function Home() {
 
       {/* About, after the owner's mockup: heading, two paragraphs, link (no photo) */}
       <section className="wrap section about-t">
-        <Optional><Suspense fallback={null}><SteelBloom variant="corner" /></Suspense></Optional>
         <Reveal className="about-t__body" delay={120}>
           <p className="kicker">About me</p>
           {home.aboutTeaser ? (<>

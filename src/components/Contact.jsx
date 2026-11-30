@@ -5,7 +5,6 @@ import { Reveal } from './bits'
 export default function Contact() {
   const { site } = useContent()
   const { email, linkedin } = site.contact // under "Let's talk": Email and LinkedIn only
-  const connect = site.about?.connect
   const links = [
     email && { label: 'Email', href: `mailto:${email}` },
     linkedin && { label: 'LinkedIn', href: linkedin },
@@ -15,7 +14,6 @@ export default function Contact() {
     <section id="contact" className="wrap section closing">
       <Reveal>
         <h2 className="closing__title">Let’s <em>talk.</em></h2>
-        {(site.home?.contactLine || connect?.text) && <p className="closing__line">{site.home?.contactLine || connect.text}</p>}
       </Reveal>
       <Reveal className="closing__links" delay={120}>
         {links.length ? (

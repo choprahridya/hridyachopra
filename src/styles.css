@@ -843,3 +843,6 @@ body, .nav nav a, .nav--dark nav a, .hero-e__dot, .accent-dot, .closing__title e
 /* stronger card border (owner: too thin and low contrast) */
 .pcard { border: 2px solid rgba(255, 255, 255, 0.55) !important; }
 @media (hover: hover) { .pcard:hover { border-color: #FFFFFF !important; } }
+
+/* About body text larger (owner) */
+.about-t__p { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.6; max-width: 46ch; }
