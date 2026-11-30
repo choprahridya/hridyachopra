@@ -23,10 +23,12 @@ export default function ProjectGrid({ projects }) {
               </div>
             </div>
             <h3 className={`pcard__title ${p.scaffold ? 'is-draft' : ''}`}>{p.title}</h3>
+            <span className="pcard__arrow" aria-hidden="true">→</span>
             <p className={`pcard__sum ${p.scaffold ? 'is-draft' : ''}`}>{p.summary}</p>
             <div className="pcard__foot">
               <span className="pcard__view">View <span aria-hidden="true">→</span></span>
-              <span className="pcard__tags">{p.tags.join(' · ')}</span>
+              {/* chips: the project type and its year (first and last tag) */}
+              <span className="pcard__tags">{[p.tags[0], p.tags.length > 1 && p.tags[p.tags.length - 1]].filter(Boolean).map((t) => <span key={t} className="chip">{t}</span>)}</span>
             </div>
           </Link>
         </Reveal>

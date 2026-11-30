@@ -76,19 +76,20 @@ function skyTexture(stops) {
 export default function SteelBloom({ variant = 'hero' }) {
   const ref = useRef(null)
   const footer = variant === 'footer'
+  const corner = variant === 'corner' // one flower, no stem or sky, peeking in from the page edge
 
   useEffect(() => {
     const host = ref.current
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let renderer
-    try { renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }) } catch { return }
+    try { renderer = new THREE.WebGLRenderer({ antialias: corner, alpha: corner, powerPreference: 'high-performance' }) } catch { return }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.05
     host.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
-    scene.background = skyTexture(footer
+    if (!corner) scene.background = skyTexture(footer
       ? [[0, '#0A1633'], [0.45, '#070F26'], [1, '#050A1C']]
       : [[0, '#020309'], [0.55, '#060c24'], [1, '#0A1633']])
     const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100)
@@ -151,7 +152,7 @@ export default function SteelBloom({ variant = 'hero' }) {
         m.position.y = 0.12; m.rotation.set(0.6 + i, i * 0.8, 0); f.spin.add(m); return m
       })
       const stemCurve = new THREE.CatmullRomCurve3([[0, -0.08, 0], [0.02, -0.9, -0.05], [0.07, -2.0, -0.08], [0.05, -3.4, 0]].map((p) => new THREE.Vector3(...p)))
-      f.lean.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 80, 0.018, 10, false), M.steel))
+      if (!corner) f.lean.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 80, 0.018, 10, false), M.steel))
     } else {
       // all three rings like the hero, slightly less open so each head reads as a cup, not a flat star
       const GR = [{ ...RINGS[0], n: 12, open: 1.12 }, { ...RINGS[1], n: 9, open: 0.86 }, { ...RINGS[2], n: 6, open: 0.55 }]
@@ -170,7 +171,7 @@ export default function SteelBloom({ variant = 'hero' }) {
     }
 
     // stars
-    const N = footer ? 90 : 240, sp = new Float32Array(N * 3)
+    const N = corner ? 0 : footer ? 90 : 240, sp = new Float32Array(N * 3)
     for (let i = 0; i < N; i++) { sp[i * 3] = (Math.random() - 0.5) * 26; sp[i * 3 + 1] = (Math.random() - 0.4) * 14; sp[i * 3 + 2] = -8 - Math.random() * 10 }
     const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3))
     const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: '#cddcff', size: 0.035, sizeAttenuation: true, transparent: true, opacity: 0.8, depthWrite: false }))
@@ -209,7 +210,8 @@ export default function SteelBloom({ variant = 'hero' }) {
         })
       } else {
         const f = flowers[0]
-        if (w >= 860) { f.place.position.set(halfW * 0.42, -0.05, 0); f.place.scale.setScalar(1) }
+        if (corner) { f.place.position.set(halfW * 0.35, 0, 0); f.place.scale.setScalar(Math.min(halfH * 0.95, halfW * 0.95)); f.place.rotation.z = 0.4 }
+        else if (w >= 860) { f.place.position.set(halfW * 0.42, -0.05, 0); f.place.scale.setScalar(1) }
         else { f.place.position.set(0, -halfH * 0.48, 0); f.place.scale.setScalar(Math.min(0.85, halfW / 1.35)) }
       }
     }
@@ -256,7 +258,7 @@ export default function SteelBloom({ variant = 'hero' }) {
         p.hinge.rotation.x = mix(p.ring.closed, p.ring.open, e) + Math.sin(t * 0.8 + p.phase) * 0.025 + p.push * 0.32
       }
       stars.rotation.y = Math.sin(t * 0.02) * 0.05
-      composer.render()
+      if (corner) renderer.render(scene, camera); else composer.render()
       if (reduced) cancelAnimationFrame(raf)
     }
     const run = () => { cancelAnimationFrame(raf); if (visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame) } }
@@ -275,7 +277,7 @@ export default function SteelBloom({ variant = 'hero' }) {
       scene.background?.dispose(); scene.environment?.dispose(); target.dispose(); composer.dispose?.(); renderer.dispose()
       renderer.domElement.remove()
     }
-  }, [footer])
+  }, [footer, corner])
 
-  return <div ref={ref} className={footer ? 'steel-bloom steel-bloom--footer' : 'steel-bloom'} aria-hidden="true" />
+  return <div ref={ref} className={`steel-bloom${footer ? ' steel-bloom--footer' : ''}${corner ? ' steel-bloom--corner' : ''}`} aria-hidden="true" />
 }

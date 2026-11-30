@@ -61,7 +61,6 @@ export default function Layout() {
       </main>
       <footer className="footer">
         <Optional><Suspense fallback={null}><SteelBloom variant="footer" /></Suspense></Optional>
-        <span>© {new Date().getFullYear()} {site.identity.name}</span>
       </footer>
     </>
   )

@@ -1,20 +1,21 @@
-import { Link } from 'react-router-dom'
 import { useContent } from '../content'
 import { Reveal } from './bits'
 
 // Closing invitation. Only links that actually exist are rendered.
 export default function Contact() {
-  const { email, linkedin, resume } = useContent().site.contact
+  const { site } = useContent()
+  const { email, linkedin } = site.contact // under "Let's talk": Email and LinkedIn only
+  const connect = site.about?.connect
   const links = [
     email && { label: 'Email', href: `mailto:${email}` },
     linkedin && { label: 'LinkedIn', href: linkedin },
-    resume && { label: 'Resume', href: resume, download: true },
   ].filter(Boolean)
 
   return (
-    <section className="wrap section closing">
+    <section id="contact" className="wrap section closing">
       <Reveal>
         <h2 className="closing__title">Let’s <em>talk.</em></h2>
+        {(site.home?.contactLine || connect?.text) && <p className="closing__line">{site.home?.contactLine || connect.text}</p>}
       </Reveal>
       <Reveal className="closing__links" delay={120}>
         {links.length ? (
@@ -26,8 +27,6 @@ export default function Contact() {
         ) : (
           <p className="is-draft" data-scaffold>[Email · LinkedIn · Resume]</p>
         )}
-        <Link to="/work" className="textlink">Work <span aria-hidden="true">→</span></Link>
-        <Link to="/about" className="textlink">About <span aria-hidden="true">→</span></Link>
       </Reveal>
     </section>
   )

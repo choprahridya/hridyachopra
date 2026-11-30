@@ -1,13 +1,20 @@
-import { Link } from 'react-router-dom'
+import { lazy, Suspense, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import Optional from '../components/Optional'
 import { useContent, featuredProjects, publicProjects } from '../content'
 import ProjectGrid from '../components/ProjectGrid'
-import { Reveal, Copy, MediaSlot, usePageMeta } from '../components/bits'
+import { Reveal, Copy, usePageMeta } from '../components/bits'
 import Contact from '../components/Contact'
 import Carousel3D from '../components/Carousel3D'
 import WaterBackground from '../components/WaterBackground'
 import HeroEditorial from '../components/HeroEditorial'
 
+const SteelBloom = lazy(() => import('../components/SteelBloom'))
+
 export default function Home() {
+  // "Let's talk" in the nav links to /#contact: scroll there once the page has rendered
+  const { hash } = useLocation()
+  useEffect(() => { if (hash) setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 60) }, [hash])
   const { site, settings } = useContent()
   const { identity, home, about, meta } = site
   usePageMeta(meta.home.title, meta.home.description)
@@ -22,7 +29,7 @@ export default function Home() {
   return (
     <>
       {editorialHero ? (
-        <HeroEditorial identity={identity} about={about} />
+        <HeroEditorial identity={identity} home={home} />
       ) : carouselHero ? (
         <section className="hero-c">
           {heroWater}
@@ -58,21 +65,28 @@ export default function Home() {
       {featured.length > 0 && (
         <section id="selected" className="wrap section">
           <Reveal className="section__head">
-            <h2 className="h2">Selected <em>work</em></h2>
+            {home.workHeading ? (
+              <div>
+                <p className="kicker">Selected work</p>
+                <h2 className="h2 h2--light">{home.workHeading.lines.map((l, i) => <span key={i} className="h2__line">{l}{i === home.workHeading.lines.length - 1 && <> <em>{home.workHeading.emphasis}</em></>}</span>)}</h2>
+              </div>
+            ) : <h2 className="h2">Selected <em>work</em></h2>}
             <Link to="/work" className="textlink">View all work <span aria-hidden="true">→</span></Link>
           </Reveal>
           <ProjectGrid projects={featured} />
         </section>
       )}
 
-      <section className="wrap section teaser">
-        <Reveal className="teaser__media">
-          <MediaSlot media={about.portrait} ratio="1 / 1" className="media--circle" />
-        </Reveal>
-        <Reveal className="teaser__body" delay={120}>
-          <p className="eyebrow">About</p>
-          <Copy value={about.paragraphs[0]} className="lede" />
-          <Link to="/about" className="textlink">More about me <span aria-hidden="true">→</span></Link>
+      {/* About, after the owner's mockup: heading, two paragraphs, link (no photo) */}
+      <section className="wrap section about-t">
+        <Optional><Suspense fallback={null}><SteelBloom variant="corner" /></Suspense></Optional>
+        <Reveal className="about-t__body" delay={120}>
+          <p className="kicker">About me</p>
+          {home.aboutTeaser ? (<>
+            <h2 className="h2 h2--light">{home.aboutTeaser.heading} <em>{home.aboutTeaser.emphasis}</em></h2>
+            {home.aboutTeaser.paragraphs.map((t) => <p key={t} className="about-t__p">{t}</p>)}
+          </>) : <Copy value={about.paragraphs[0]} className="lede" />}
+          <Link to="/about" className="textlink">Learn more about me <span aria-hidden="true">→</span></Link>
         </Reveal>
       </section>
 

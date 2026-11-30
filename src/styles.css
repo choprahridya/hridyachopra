@@ -3,8 +3,8 @@
   --c-bg: #0A1633;
   --c-surface: #111F42;
   --c-ink: #EEF3FB;
-  --c-muted: #A9BADB;
-  --c-accent: #C6D6F5;
+  --c-muted: #D9E3F7;
+  --c-accent: #E6EDFF;
   --c-accentSoft: #172B57;
   --c-line: #1F3463;
   --f-display: 'Inter Tight', system-ui, sans-serif;
@@ -588,3 +588,168 @@ html[data-intro="playing"] main *, html[data-intro="playing"] main *::before { a
 
 /* Content runs margin to margin: same side margins as the nav ("HC" … "Resume"), no centred column */
 .wrap { max-width: none; }
+
+/* ---------- Home About, three columns (after the owner's mockup, kept plain) ----------
+   Photo in a softly rounded frame | the owner's own words + link | skills and tools as quiet lists. */
+.teaser--three { grid-template-columns: clamp(200px, 20vw, 280px) minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: start; gap: clamp(28px, 4vw, 64px); }
+.media--soft .media__frame { border-radius: 18px; }
+.teaser--three .teaser__media { width: 100%; }
+.media--soft img { object-position: 50% 28%; }
+.teaser--three .teaser__body { gap: 18px; }
+.teaser--three .lede { max-width: 40ch; font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.45; color: var(--c-ink); }
+.teaser__more { max-width: 52ch; color: var(--c-muted); line-height: 1.65; }
+.teaser__skills { display: grid; gap: 12px; align-content: start; padding-left: clamp(0px, 2vw, 32px); border-left: 1px solid var(--c-line); }
+.teaser__skills .eyebrow + .taglist { margin-bottom: 14px; }
+.taglist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.taglist li { font-size: 0.85rem; padding: 5px 12px; border: 1px solid var(--c-line); border-radius: 999px; color: var(--c-ink); }
+.closing__line { margin-top: 14px; color: var(--c-muted); font-size: 1.05rem; }
+@media (max-width: 960px) {
+  .teaser--three { grid-template-columns: clamp(180px, 30vw, 240px) minmax(0, 1fr); }
+  .teaser__skills { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+}
+@media (max-width: 640px) {
+  .teaser--three { grid-template-columns: 1fr; }
+  .teaser--three .teaser__media { width: 220px; }
+}
+
+/* =====================================================================================================
+   Layout after the owner's mockup (2026-11-29): lotus hero with orbit rings, pill buttons, kicker labels
+   with a trailing rule, light headings with an italic blue accent word, cards with tags and a round arrow,
+   About with photo / text / skills, a lotus at the page edge, and "Let's talk" with a line under it.
+   ===================================================================================================== */
+:root { --acc: #9DB4FF; --acc-2: #7F9BFF; }
+
+/* nav: outlined "Let's talk" pill */
+.nav nav { align-items: center; }
+.nav__cta { margin-left: 8px; padding: 9px 16px; border: 1px solid rgba(220, 230, 255, 0.55); border-radius: 999px; letter-spacing: 0.08em; }
+.nav nav a.nav__cta::before { display: none; }
+.nav__cta:hover { border-color: #fff; background: rgba(255, 255, 255, 0.06); }
+
+/* hero */
+.hero-e { min-height: min(100svh, 860px); align-items: center; }
+.hero-e__hi { text-transform: uppercase; letter-spacing: 0.32em; font-size: 0.75rem; color: var(--acc); margin: 0 0 6px; }
+.hero-e__title { font-weight: 400; letter-spacing: -0.045em; line-height: 0.9; font-size: clamp(3.4rem, 8.2vw, 7.2rem); }
+.hero-e__dot { color: var(--acc); }
+.hero-e__statement { margin-top: clamp(18px, 2vw, 28px); font-family: var(--f-body); font-weight: 300; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.3; display: grid; letter-spacing: -0.01em; opacity: 0; animation: fade 0.9s 0.42s var(--ease-out) forwards; }
+.hero-e__statement em, .h2--light em, .closing__title em { font-style: italic; font-weight: 300; color: var(--acc); }
+.hero-e__meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; font-size: 0.9rem; color: var(--e-muted); letter-spacing: 0; text-transform: none; opacity: 0; animation: fade 0.9s 0.52s var(--ease-out) forwards; }
+.hero-e__meta .sep { margin-right: 10px; opacity: 0.7; }
+.hero-e__actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 18px; opacity: 0; animation: fade 0.9s 0.62s var(--ease-out) forwards; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 999px; font-size: 0.95rem; font-weight: 500; transition: background-color 0.2s, border-color 0.2s, transform 0.2s; }
+.btn--solid { background: #A9BDFF; color: #0A1633; }
+.btn--solid:hover { background: #C3D2FF; transform: translateY(-1px); }
+.btn--ghost { border: 1px solid rgba(220, 230, 255, 0.6); color: #EEF3FB; }
+.btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.06); }
+.hero-e__orbits { position: absolute; z-index: -1; pointer-events: none; left: 44%; top: 4%; width: 54%; height: 82%; overflow: visible; opacity: 0; animation: fade 2s 0.6s ease-out forwards; }
+.hero-e__orbits ellipse { fill: none; stroke: rgba(150, 175, 255, 0.35); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hero-e__orbits .spark { fill: #D6E2FF; filter: drop-shadow(0 0 6px #8FB0FF); }
+.hero-e__waves { position: absolute; left: 0; right: 0; bottom: 4%; width: 100%; height: 140px; z-index: -1; pointer-events: none; }
+.hero-e__waves path { fill: none; stroke: rgba(120, 150, 255, 0.18); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hero-e__scroll { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--e-muted); z-index: 1; }
+.hero-e__scrollLine { width: 1px; height: 26px; background: rgba(200, 215, 255, 0.5); }
+.hero-e__scrollArrow { font-size: 1rem; letter-spacing: 0; }
+.hero-e__links { display: none; }
+
+/* kicker: small spaced label with a trailing line */
+.kicker { display: flex; align-items: center; gap: 14px; text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.72rem; color: var(--acc); margin-bottom: 14px; }
+.kicker::after { content: ''; width: 56px; height: 1px; background: rgba(157, 180, 255, 0.45); }
+.h2--light { font-family: var(--f-body); font-weight: 300; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--c-ink); }
+.h2__line { display: block; }
+.section__head { align-items: flex-end; }
+
+/* project cards: image fills the top, tags as chips, round arrow */
+.pcard { position: relative; padding: 0 !important; overflow: hidden; border-radius: 16px; background: linear-gradient(180deg, #132550, #0E1C40); border: 1px solid rgba(140, 165, 255, 0.18); }
+.pcard__media, .pcard__media .slot, .pcard__media .media__frame { border-radius: 0 !important; }
+.pcard__media .media__frame img { object-fit: cover !important; }
+.pcard__title { margin: 18px 56px 0 20px; font-size: 1.05rem; }
+.pcard__sum { margin: 8px 20px 0; }
+.pcard__foot { margin: 16px 20px 20px; justify-content: flex-start; }
+.pcard__view { display: none; }
+.pcard__tags { display: flex; gap: 8px; flex-wrap: wrap; text-transform: none; letter-spacing: 0; }
+.pcard__arrow { position: absolute; right: 18px; top: auto; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(200, 215, 255, 0.35); display: grid; place-items: center; font-size: 0.85rem; color: var(--c-ink); transition: background-color 0.2s, transform 0.2s; }
+.pcard:hover .pcard__arrow { background: rgba(255, 255, 255, 0.08); transform: translateX(2px); }
+.chip { font-size: 0.75rem; padding: 4px 11px; border-radius: 999px; background: rgba(140, 165, 255, 0.14); color: var(--c-ink); }
+
+/* About */
+.about-t { position: relative; display: grid; grid-template-columns: clamp(220px, 22vw, 300px) minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(32px, 4.5vw, 72px); align-items: center; padding-block: clamp(56px, 7vw, 104px); }
+.about-t__media { position: relative; }
+.about-t__media .media__frame { border-radius: 28px; }
+.about-t__media img { object-position: 50% 26%; }
+.about-t__arc { position: absolute; inset: -14% -16% -10% -14%; width: 130%; height: 124%; pointer-events: none; overflow: visible; }
+.about-t__arc path { fill: none; stroke: rgba(157, 180, 255, 0.55); stroke-width: 1.2; }
+.about-t__star { position: absolute; left: -16px; bottom: -14px; width: 34px; height: 34px; fill: #CFDBFF; filter: drop-shadow(0 0 8px #8FB0FF); }
+.about-t__body { display: grid; gap: 16px; justify-items: start; }
+.about-t__body .h2--light { margin-bottom: 8px; }
+.about-t__p { max-width: 52ch; color: var(--c-muted); line-height: 1.7; }
+.about-t__skills { align-self: center; padding-left: clamp(20px, 3vw, 48px); border-left: 1px solid rgba(140, 165, 255, 0.25); }
+.taglist--cols { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 14px; }
+.taglist li { font-size: 0.82rem; padding: 6px 14px; border: 1px solid rgba(157, 180, 255, 0.35); border-radius: 999px; color: var(--c-ink); }
+.steel-bloom--corner { position: absolute; z-index: -1; inset: auto; width: min(40vw, 560px); height: min(40vw, 560px); right: calc(-1 * var(--gutter) - 4vw); bottom: -38%; pointer-events: none; }
+.about-t { overflow: visible; }
+main { overflow-x: clip; }
+
+/* Let's talk */
+.closing { padding-top: clamp(48px, 6vw, 88px); }
+.closing__title { font-weight: 300; letter-spacing: -0.045em; }
+.closing__title em { padding-right: 0.04em; }
+.closing__line { color: var(--c-ink); opacity: 0.85; }
+
+@media (max-width: 1024px) {
+  .about-t { grid-template-columns: clamp(200px, 30vw, 260px) minmax(0, 1fr); }
+  .about-t__skills { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+}
+@media (max-width: 860px) {
+  .hero-e__orbits { left: -10%; width: 120%; top: auto; bottom: 0; height: 60%; }
+  .hero-e__scroll { display: none; }
+  .nav__cta { display: none; }
+}
+@media (max-width: 640px) {
+  .about-t { grid-template-columns: 1fr; }
+  .about-t__media { width: 240px; }
+  .steel-bloom--corner { display: none; }
+}
+.pcard__arrow { top: calc(var(--arrow-top, 0px)); }
+.pcard { display: flex; flex-direction: column; }
+.pcard__title { position: relative; }
+
+/* About without the skills column (owner: "remove skills, no need"): photo | text */
+.about-t { grid-template-columns: clamp(220px, 21vw, 300px) minmax(0, 1fr); }
+
+/* Footer: thin strip — copyright and the small flowers, no water or reflection */
+.footer { min-height: clamp(96px, 8vw, 120px) !important; padding-top: 12px; }
+
+/* hero: role first and larger, the description under it smaller (owner: swap them) */
+.hero-e__role { margin-top: clamp(18px, 2vw, 26px); font-weight: 300; font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.2; letter-spacing: -0.015em; color: var(--e-ink); opacity: 0; animation: fade 0.9s 0.42s var(--ease-out) forwards; }
+.hero-e__role .sep { margin: 0 10px; opacity: 0.6; }
+.hero-e__role + .hero-e__statement { margin-top: 2px; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.5; color: var(--e-muted); animation-delay: 0.52s; }
+
+/* About without the photo: text only, at a comfortable width */
+.about-t { grid-template-columns: minmax(0, 1fr); max-width: none; }
+.about-t__body { max-width: 760px; }
+
+/* Tighter hero text and heavier type (owner: "reduce spacing between text", "increase font thickness") */
+.hero-e__inner { gap: 8px; }
+.hero-e__hi { margin-bottom: 2px; }
+.hero-e__title { font-weight: 500; }
+.hero-e__role { margin-top: 12px; font-weight: 400; }
+.hero-e__role + .hero-e__statement { margin-top: 0; font-weight: 400; }
+.hero-e__actions { margin-top: 20px; }
+.h2--light, .closing__title { font-weight: 400; }
+.hero-e__statement em, .h2--light em, .closing__title em { font-weight: 400; }
+
+/* All text white or a very light, whitish blue (owner) */
+:root { --acc: #D6E2FF; --acc-2: #C9D8FF; }
+.hero-e { --e-ink: #FFFFFF; --e-muted: #E3EBFB; }
+.nav--dark nav a, .nav nav a { color: #E3EBFB; }
+.nav--dark .nav__name em, .nav__name em { color: #FFFFFF; }
+.hero-e__dot, .accent-dot { color: #D6E2FF; }
+.closing__title em { background: none; -webkit-background-clip: initial; background-clip: initial; color: #D6E2FF; }
+.closing__title { color: #FFFFFF; }
+.chip, .taglist li, .pcard__title, .pcard__sum { color: #F2F6FF; }
+
+/* Smaller gap between the About text and "Let's talk" (owner) */
+.about-t { padding-bottom: clamp(16px, 2vw, 28px); }
+.closing { padding-top: clamp(24px, 3vw, 40px); }
+
+/* "Hi, I'm" larger (owner: it was really small) */
+.hero-e__hi { font-size: clamp(1.05rem, 1.4vw, 1.3rem); letter-spacing: 0.18em; margin-bottom: 6px; }
