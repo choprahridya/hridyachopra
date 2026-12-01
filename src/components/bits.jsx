@@ -13,13 +13,13 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
           io.disconnect()
         }
       },
-      { rootMargin: '0px 0px -8% 0px' }
+      { rootMargin: '0px 0px 12% 0px' } // start a little before it scrolls into view, so pages never look blank
     )
     io.observe(el)
     return () => io.disconnect()
   }, [])
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={{ '--d': `${delay}ms` }} {...rest}>
+    <Tag ref={ref} className={`reveal ${className}`} style={{ '--d': `${Math.min(delay, 120)}ms` }} {...rest}>
       {children}
     </Tag>
   )

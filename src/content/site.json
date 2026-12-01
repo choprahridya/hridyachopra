@@ -4,14 +4,14 @@
     "name": "Hridya Chopra",
     "discipline": "UX Designer",
     "statement": {
-      "lead": "Solving problems",
-      "emphasis": "through design."
+      "lead": "I design experiences",
+      "emphasis": "that connect people."
     }
   },
   "meta": {
     "home": {
       "title": "Hridya Chopra — UX Designer",
-      "description": "Hridya Chopra, UX designer — solving problems through design."
+      "description": "Hridya Chopra, UX design student at SCAD. I design experiences that connect people."
     },
     "work": {
       "title": "Work — Hridya Chopra",
@@ -28,9 +28,9 @@
       "scaffold": true
     },
     "featured": [
+      "ixigo",
       "xchange",
       "franklins",
-      "cogniva",
       "uxr250"
     ],
     "carousel": {
@@ -39,11 +39,11 @@
     },
     "hero": {
       "statement": [
-        "Solving problems through design."
+        "I design experiences that connect people."
       ],
       "emphasis": "",
       "meta": [
-        "UX Designer"
+        "UX Design student at SCAD"
       ]
     },
     "workHeading": {
@@ -121,8 +121,8 @@
         "id": "exp-1",
         "dates": "June – Aug 2026",
         "role": "UX Design Intern",
-        "org": "Ixigo",
-        "description": "Designed wireframes & high-fidelity interfaces for airport cab booking experiences, including Live Activity notifications, ensuring consistency with Ixigo’s design system.",
+        "org": "ixigo",
+        "description": "Designed wireframes & high-fidelity interfaces for airport cab booking experiences, including Live Activity notifications, ensuring consistency with ixigo’s design system.",
         "hidden": false,
         "logo": "/media/ixigo-logo.webp"
       },
@@ -173,7 +173,7 @@
       "scaffold": false,
       "hidden": false,
       "redirectFrom": [],
-      "title": "Xchange",
+      "title": "KitabX",
       "summary": "A community-driven app designed to make local exchanges feel simple, fast, and trustworthy.",
       "tags": [
         "Product",
@@ -273,7 +273,9 @@
         "fit": "cover",
         "ratio": "16 / 10",
         "label": "Card hover image"
-      }
+      },
+      "badge": "Live web app",
+      "aka": "Formerly Xchange"
     },
     {
       "id": "franklins",
@@ -557,7 +559,7 @@
       "scaffold": false,
       "hidden": false,
       "redirectFrom": [],
-      "title": "UXR 250: Assigned, but not aligned?",
+      "title": "Assigned, but not aligned?",
       "summary": "A 10-week UX research study into how first-year SCAD students receive, weigh and change their course schedules.",
       "tags": [
         "UX Research",
@@ -671,7 +673,10 @@
         "fit": "cover",
         "ratio": "16 / 10",
         "label": "Project cover"
-      }
+      },
+      "hideCardTitle": true,
+      "hoverKicker": "UX Research",
+      "hoverText": "How first-year students navigate their assigned schedules at SCAD."
     }
   ]
 }

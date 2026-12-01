@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useContent, projectBySlug, redirectFor } from '../content'
 import { Reveal, Copy, MediaSlot, usePageMeta } from '../components/bits'
@@ -25,6 +25,12 @@ export default function Project() {
   const moved = !found && redirectFor(site, slug)
   const sections = p ? p.sections.filter((s) => !s.hidden) : []
   const [current, setCurrent] = useState(null)
+  // Full-size viewer for big boards (research boards, style guides, journey maps): a native <dialog>,
+  // so Esc closes it and focus returns to the image that opened it.
+  const zoomRef = useRef(null)
+  const [zoom, setZoom] = useState(null)
+  const openZoom = (m) => { setZoom(m); requestAnimationFrame(() => zoomRef.current?.showModal()) }
+  const closeZoom = () => zoomRef.current?.close()
   usePageMeta(p ? `${p.title} — ${site.identity.name}` : `Not found — ${site.identity.name}`, p?.summary)
 
   useEffect(() => {
@@ -49,6 +55,7 @@ export default function Project() {
         <Reveal><Link to="/work" className="textlink back"><span aria-hidden="true">←</span> All work</Link></Reveal>
         <Reveal as="p" className="eyebrow" delay={60}>UX case study · {p.tags.join(' · ')}</Reveal>
         <Reveal as="h1" className={`case__title ${p.scaffold ? 'is-draft' : ''}`} delay={120}>{p.title}</Reveal>
+        {p.aka && <Reveal as="p" className="case__aka" delay={160}>{p.aka}</Reveal>}
         <Reveal delay={180}><Copy value={p.summary} className="lede case__sum" /></Reveal>
         <Reveal as="dl" className="case__meta" delay={240}>
           {META.filter(([k]) => p.meta[k]).map(([k, label]) => (
@@ -88,17 +95,25 @@ export default function Project() {
                 {String(s.body || '').split(/\n\s*\n/).map((para, i) => <Copy key={i} value={para.trim()} />)}
               </Reveal>
               {s.media && (
-                <Reveal delay={120}><MediaSlot media={s.media} /></Reveal>
+                <Reveal delay={120}>{s.media.src
+                  ? <button type="button" className="case__zoom" onClick={() => openZoom(s.media)} aria-label={`Open image full size${s.media.alt ? `: ${s.media.alt}` : ''}`}><MediaSlot media={s.media} /><span className="case__zoomHint" aria-hidden="true">⤢</span></button>
+                  : <MediaSlot media={s.media} />}</Reveal>
               )}
               {s.gallery?.length > 0 && (
                 <Reveal delay={120} className={`case__gallery ${s.gallery.length === 1 || s.gallery.every(isWide) ? 'is-single' : ''}`}>
-                  {s.gallery.map((m, i) => <MediaSlot key={i} media={m} />)}
+                  {s.gallery.map((m, i) => m.src
+                    ? <button key={i} type="button" className="case__zoom" onClick={() => openZoom(m)} aria-label={`Open image full size${m.alt ? `: ${m.alt}` : ''}`}><MediaSlot media={m} /><span className="case__zoomHint" aria-hidden="true">⤢</span></button>
+                    : <MediaSlot key={i} media={m} />)}
                 </Reveal>
               )}
             </section>
           ))}
         </div>
       </div>
+      <dialog ref={zoomRef} className="zoom" onClose={() => setZoom(null)} onClick={(e) => { if (e.target === e.currentTarget) closeZoom() }} aria-label={zoom?.alt || 'Image'}>
+        {zoom && <img className="zoom__img" src={zoom.src} alt={zoom.alt || ''} />}
+        <button type="button" className="zoom__close" onClick={closeZoom} aria-label="Close full-size image">×</button>
+      </dialog>
     </article>
   )
 }

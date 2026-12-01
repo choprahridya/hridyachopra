@@ -18,6 +18,7 @@ export default function ProjectGrid({ projects, headingLevel = 3, soon }) {
         <Reveal as="li" key={p.id} delay={i * 70}>
           <Link to={`/work/${p.slug}`} className="pcard">
             <div className="pcard__media">
+              {p.badge && <span className="pcard__badge">{p.badge}</span>}
               <MediaSlot media={{ ...(p.cardCover || p.cover), alt: '', caption: '', fit: 'contain' }} ratio="16 / 10" label="Project cover" />
               {p.cardHover?.src && (
                 <img className="pcard__hoverImg" src={p.cardHover.src} alt="" loading="lazy" decoding="async" />
@@ -31,7 +32,8 @@ export default function ProjectGrid({ projects, headingLevel = 3, soon }) {
             {/* Two text layers stacked in one cell: at rest the summary and "View →" with tags; on hover the
                 panel slides up over the image and shows the tags, a short rule and the project's problem line. */}
             <div className="pcard__body">
-              <H className={`pcard__title ${p.scaffold ? 'is-draft' : ''}`}>{p.title}</H>
+              <H className={`pcard__title ${p.scaffold ? 'is-draft' : ''} ${p.hideCardTitle ? 'sr-only' : ''}`}>{p.title}</H>
+              {p.aka && <p className="pcard__aka">{p.aka}</p>}
               <div className="pcard__layers">
                 <div className="pcard__rest">
                   <p className={`pcard__sum ${p.scaffold ? 'is-draft' : ''}`}>{p.summary}</p>
@@ -41,9 +43,9 @@ export default function ProjectGrid({ projects, headingLevel = 3, soon }) {
                   </div>
                 </div>
                 <div className="pcard__hover" aria-hidden="true">
-                  <p className="pcard__kicker">{p.tags.join(' · ')}</p>
+                  <p className="pcard__kicker">{p.hoverKicker || p.tags.join(' · ')}</p>
                   <span className="pcard__rule" />
-                  <p className="pcard__more">{firstSentence(p.sections?.[1]?.body) || p.summary}</p>
+                  <p className="pcard__more">{p.hoverText || firstSentence(p.sections?.[1]?.body) || p.summary}</p>
                 </div>
               </div>
             </div>

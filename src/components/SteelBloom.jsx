@@ -176,6 +176,24 @@ export default function SteelBloom({ variant = 'hero' }) {
     const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3))
     const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: '#cddcff', size: 0.035, sizeAttenuation: true, transparent: true, opacity: 0.8, depthWrite: false }))
     scene.add(stars)
+
+    // Connections (owner's action plan: "I design experiences that connect people").
+    // Hero: after the bloom opens, a few nearby stars draw thin glowing lines to its outer petal tips —
+    // separate points becoming connected. Footer: the small flowers are joined by sagging threads of light.
+    const linkMat = new THREE.LineBasicMaterial({ color: '#c9d8ff', transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false })
+    const LINKS = 0 // hero star lines switched off (owner: they read as stray lines coming out of the flower); set to 7 to bring back
+    const linkGeo = new THREE.BufferGeometry()
+    linkGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(Math.max(1, LINKS) * 6), 3))
+    const links = new THREE.LineSegments(linkGeo, linkMat); links.frustumCulled = false
+    if (LINKS) scene.add(links)
+    let linkPairs = null
+    const THREAD_SEG = 18, threadCount = footer ? Math.max(0, garden.length - 1) : 0
+    const threadGeo = new THREE.BufferGeometry()
+    threadGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(Math.max(1, threadCount) * THREAD_SEG * 6), 3))
+    const threadMat = linkMat.clone(); threadMat.opacity = 0.55; threadMat.depthTest = true
+    const threads = new THREE.LineSegments(threadGeo, threadMat); threads.frustumCulled = false
+    if (threadCount) scene.add(threads)
+    const a3 = new THREE.Vector3(), b3 = new THREE.Vector3(), s3 = new THREE.Vector3(), n3 = new THREE.Vector3()
     const key = new THREE.DirectionalLight('#eef3ff', 1.1); key.position.set(-3, 4, 5); scene.add(key)
 
     // post: bloom on the bright core and highlights
@@ -264,6 +282,50 @@ export default function SteelBloom({ variant = 'hero' }) {
         p.hinge.rotation.x = mix(p.ring.closed, p.ring.open, e) + Math.sin(t * 0.8 + p.phase) * 0.025 + p.push * (footer ? 0.5 : 0.32)
       }
       stars.rotation.y = Math.sin(t * 0.02) * 0.05
+
+      if (LINKS) {
+        if (!linkPairs && t > 1.2 && host.clientWidth < 860) linkPairs = [] // phones: the flower sits under the text, so no lines across it
+        if (!linkPairs && t > 1.2) {
+          // choose the stars nearest the flower on screen (not too close, not off screen)
+          flowers[0].place.getWorldPosition(a3).project(camera)
+          const pos = starGeo.attributes.position, cand = []
+          for (let i = 0; i < pos.count; i++) {
+            stars.localToWorld(s3.fromBufferAttribute(pos, i)); n3.copy(s3).project(camera)
+            const d = Math.hypot((n3.x - a3.x) * camera.aspect, n3.y - a3.y)
+            if (d > 0.45 && d < 1.4 && Math.abs(n3.x) < 0.96 && Math.abs(n3.y) < 0.92) cand.push([d, i])
+          }
+          cand.sort((x, y) => x[0] - y[0])
+          const outer = petals.filter((p) => p.k === 0 && p.hinge.parent?.parent === flowers[0].lean)
+          const tips = outer.length ? outer : petals
+          linkPairs = cand.slice(0, LINKS).map(([, i], j) => ({ i, petal: tips[(j * 5) % tips.length], start: t + j * 0.2 }))
+        }
+        if (linkPairs) {
+          const arr = linkGeo.attributes.position.array
+          linkPairs.forEach((L, j) => {
+            stars.localToWorld(s3.fromBufferAttribute(starGeo.attributes.position, L.i))
+            L.petal.hinge.localToWorld(b3.copy(L.petal.tip))
+            const k = reduced ? 1 : clamp01((t - L.start) / 1.6), e = 1 - Math.pow(1 - k, 3)
+            a3.copy(s3).lerp(b3, e)
+            arr.set([s3.x, s3.y, s3.z, a3.x, a3.y, a3.z], j * 6)
+          })
+          linkGeo.attributes.position.needsUpdate = true
+        }
+      }
+      if (threadCount) {
+        const arr = threadGeo.attributes.position.array; let o = 0
+        for (let i = 0; i < threadCount; i++) {
+          garden[i].spin.localToWorld(a3.set(0, 0.12, 0)); garden[i + 1].spin.localToWorld(b3.set(0, 0.12, 0))
+          const sag = a3.distanceTo(b3) * 0.14, reveal = reduced ? 1 : clamp01((t - 1.4 - i * 0.12) / 1.2)
+          for (let k = 0; k < THREAD_SEG; k++) {
+            for (const q of [k / THREAD_SEG, (k + 1) / THREAD_SEG]) {
+              const qq = Math.min(q, reveal)
+              s3.copy(a3).lerp(b3, qq); s3.y -= Math.sin(Math.PI * qq) * sag
+              arr[o++] = s3.x; arr[o++] = s3.y; arr[o++] = s3.z
+            }
+          }
+        }
+        threadGeo.attributes.position.needsUpdate = true
+      }
       if (corner || footer) renderer.render(scene, camera); else composer.render()
       if (reduced) cancelAnimationFrame(raf)
     }
@@ -279,7 +341,7 @@ export default function SteelBloom({ variant = 'hero' }) {
       window.removeEventListener('pointermove', onMove); document.removeEventListener('visibilitychange', run)
       scene.traverse((o) => { o.geometry?.dispose?.() })
       geoCache.forEach((g) => { g.glass.dispose(); g.steel.dispose(); g.knobs.dispose() })
-      Object.values(M).forEach((m) => m.dispose())
+      Object.values(M).forEach((m) => m.dispose()); linkMat.dispose(); threadMat.dispose()
       scene.background?.dispose(); scene.environment?.dispose(); target.dispose(); composer.dispose?.(); renderer.dispose()
       renderer.domElement.remove()
     }

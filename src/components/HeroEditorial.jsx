@@ -30,18 +30,19 @@ export default function HeroEditorial({ identity, home }) {
           <span className="line"><span className="hero-e__first">{first}</span></span>
           {rest.length > 0 && <span className="line"><span className="hero-e__last">{rest.join(' ')}</span></span>}
         </h1>
-        {hero.meta?.length > 0 && (
-          <p className="hero-e__role">{hero.meta.map((m, i) => <span key={m}>{i > 0 && <span className="sep" aria-hidden="true">·</span>}{m}</span>)}</p>
-        )}
-        <p className="hero-e__statement">
+        <p className="hero-e__theme">
           {lines.map((l, i) => (
             <span key={i} className="hero-e__sline">
               {l}{i === lines.length - 1 && emphasis && <> <em>{emphasis}</em></>}
             </span>
           ))}
         </p>
+        {hero.meta?.length > 0 && (
+          <p className="hero-e__status">{hero.meta.map((m, i) => <span key={m}>{i > 0 && <span className="sep" aria-hidden="true">·</span>}{m}</span>)}</p>
+        )}
       </div>
 
+      <p className="hero-e__caption">Every point here connects. That’s how I think about design.</p>
       <a href="#selected" className="hero-e__scroll" tabIndex={-1} aria-hidden="true">
         Scroll to explore
         <span className="hero-e__scrollArrow">↓</span>
