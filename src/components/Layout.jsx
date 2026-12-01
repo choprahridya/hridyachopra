@@ -22,7 +22,8 @@ export default function Layout() {
   useEffect(() => { if (preview) setIntro(wantIntro) }, [preview, wantIntro])
   const endIntro = () => { setIntro(false); try { sessionStorage.setItem(INTRO_KEY, '1') } catch { /* private mode */ } }
   const [first, ...rest] = site.identity.name.split(' ')
-  const onHome = useLocation().pathname === '/'
+  const { pathname } = useLocation()
+  const onHome = pathname === '/'
   // Light nav while it sits over the dark editorial hero; normal once the hero has scrolled past.
   const darkHero = onHome && settings.variants.heroLayout === 'editorial'
   const [overHero, setOverHero] = useState(true)
@@ -59,9 +60,12 @@ export default function Layout() {
       <main id="main">
         <Outlet />
       </main>
-      <footer className="footer">
-        <Optional><Suspense fallback={null}><SteelBloom variant="footer" /></Suspense></Optional>
-      </footer>
+      {/* the About page ends in its own Let's talk card with flowers, so the flower footer is left out there */}
+      {pathname !== '/about' && (
+        <footer className="footer">
+          <Optional><Suspense fallback={null}><SteelBloom variant="footer" /></Suspense></Optional>
+        </footer>
+      )}
     </>
   )
 }

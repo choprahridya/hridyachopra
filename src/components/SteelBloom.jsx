@@ -210,7 +210,7 @@ export default function SteelBloom({ variant = 'hero' }) {
         })
       } else {
         const f = flowers[0]
-        if (corner) { f.place.position.set(halfW * 0.35, 0, 0); f.place.scale.setScalar(Math.min(halfH * 0.95, halfW * 0.95)); f.place.rotation.z = 0.4 }
+        if (corner) { f.place.position.set(0, halfH * 0.12, 0); f.place.scale.setScalar(Math.min(halfH, halfW) * 0.8); f.place.rotation.z = 0.2 } // whole flower inside its canvas, so nothing is clipped
         else if (w >= 860) { f.place.position.set(halfW * 0.42, -0.05, 0); f.place.scale.setScalar(1) }
         else { f.place.position.set(0, -halfH * 0.48, 0); f.place.scale.setScalar(Math.min(0.85, halfW / 1.35)) }
       }

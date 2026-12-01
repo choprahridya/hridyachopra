@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import Optional from './Optional'
+import { useContent } from '../content'
 
 // three.js is large: load the 3D bloom as its own chunk so the text paints first
 const SteelBloom = lazy(() => import('./SteelBloom'))
@@ -9,6 +10,9 @@ const SteelBloom = lazy(() => import('./SteelBloom'))
 // ending in an italic accent word, one line of what/where, two pill buttons, and a "scroll to explore" cue.
 // Copy comes from site.home.hero (falls back to identity.statement).
 export default function HeroEditorial({ identity, home }) {
+  const { settings } = useContent()
+  // heroFlower: 'steel' (default) the 3D steel-and-glass bloom; 'lotus' the glass lotus picture from the owner's mockup
+  const lotus = settings?.variants?.heroFlower === 'lotus'
   const [first, ...rest] = identity.name.split(' ')
   const hero = home?.hero || {}
   const lines = hero.statement || [identity.statement.lead]
@@ -16,7 +20,9 @@ export default function HeroEditorial({ identity, home }) {
 
   return (
     <section className="hero-e" aria-label="Introduction">
-      <Optional><Suspense fallback={null}><SteelBloom /></Suspense></Optional>
+      {lotus
+        ? <img className="hero-e__lotus" src="/media/lotus-big.webp" alt="" aria-hidden="true" />
+        : <Optional><Suspense fallback={null}><SteelBloom /></Suspense></Optional>}
 
       <div className="hero-e__inner wrap">
         <p className="hero-e__hi">Hi, I’m</p>

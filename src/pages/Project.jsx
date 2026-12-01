@@ -66,7 +66,8 @@ export default function Project() {
 
       <div className="wrap case__body">
         <nav className="case__toc" aria-label="Sections">
-          <ol>
+          {/* --toc-h ≈ list height (≈40px a row) so the sticky list rests in the vertical middle of the screen */}
+          <ol style={{ '--toc-h': `${sections.length * 40}px` }}>
             {sections.map((s) => (
               <li key={s.id}>
                 <a href={`#${s.id}`} className={current === s.id ? 'is-current' : ''}>{s.label}</a>

@@ -9,7 +9,8 @@ import { Reveal, MediaSlot } from './bits'
 // first sentence of a text block (used for the hover line)
 const firstSentence = (t) => (typeof t === 'string' ? (t.match(/^[\s\S]*?[.!?](?=\s|$)/) || [t])[0].trim() : '')
 
-export default function ProjectGrid({ projects, headingLevel = 3 }) {
+// soon: optional text for a quiet placeholder card after the projects (e.g. "More blossoming soon")
+export default function ProjectGrid({ projects, headingLevel = 3, soon }) {
   const H = `h${headingLevel}`
   return (
     <ul className="pgrid">
@@ -17,7 +18,7 @@ export default function ProjectGrid({ projects, headingLevel = 3 }) {
         <Reveal as="li" key={p.id} delay={i * 70}>
           <Link to={`/work/${p.slug}`} className="pcard">
             <div className="pcard__media">
-              <MediaSlot media={{ ...p.cover, alt: '', caption: '', fit: 'contain' }} ratio="16 / 10" label="Project cover" />
+              <MediaSlot media={{ ...(p.cardCover || p.cover), alt: '', caption: '', fit: 'contain' }} ratio="16 / 10" label="Project cover" />
               {p.cardHover?.src && (
                 <img className="pcard__hoverImg" src={p.cardHover.src} alt="" loading="lazy" decoding="async" />
               )}
@@ -49,6 +50,12 @@ export default function ProjectGrid({ projects, headingLevel = 3 }) {
           </Link>
         </Reveal>
       ))}
+      {soon && (
+        <Reveal as="li" delay={projects.length * 70} className="pcard-soon">
+          <img className="pcard-soon__flower" src="/media/lotus-small-a.webp" alt="" aria-hidden="true" />
+          <p className="pcard-soon__text">{soon}</p>
+        </Reveal>
+      )}
     </ul>
   )
 }

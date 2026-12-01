@@ -77,7 +77,7 @@
     "contactLine": "I'm currently exploring UX design internships and opportunities to collaborate."
   },
   "about": {
-    "heading": "About Me",
+    "heading": "A little about me",
     "paragraphs": [
       {
         "text": "I got into design because I like solving problems that actually matter to people, not just making something look good, but making it work better for whoever has to use it.",
@@ -123,7 +123,8 @@
         "role": "UX Design Intern",
         "org": "Ixigo",
         "description": "Designed wireframes & high-fidelity interfaces for airport cab booking experiences, including Live Activity notifications, ensuring consistency with Ixigo’s design system.",
-        "hidden": false
+        "hidden": false,
+        "logo": "/media/ixigo-logo.webp"
       },
       {
         "id": "exp-2",
@@ -416,7 +417,7 @@
         "alt": "Cogniva logo: a friendly robot face beside the name Cogniva and the tagline \"Care meets Companionship\".",
         "caption": "",
         "fit": "cover",
-        "ratio": "455 / 306",
+        "ratio": "1627 / 1096",
         "label": "Project cover"
       },
       "sections": [
@@ -570,11 +571,11 @@
         "context": "UXR 250 · UX Research, SCAD"
       },
       "cover": {
-        "src": "/media/uxr250-card.webp",
-        "alt": "Title card on bright blue: “Assigned, but not aligned?” — First-year students receive schedules before they know what fits, or what they can change.",
+        "src": "/media/uxr250-cover.webp",
+        "alt": "Title card on bright blue: “Assigned, but not aligned?” First-year students receive schedules before they know what fits, or what they can change.",
         "caption": "",
         "fit": "cover",
-        "ratio": "16 / 10",
+        "ratio": "2000 / 688",
         "label": "Project cover"
       },
       "sections": [
@@ -583,17 +584,7 @@
           "label": "Overview",
           "title": "",
           "hidden": false,
-          "body": "A 10-week UX research class project exploring first-year course scheduling at SCAD. First-year students receive their schedules before they know what fits, or what they can change.",
-          "gallery": [
-            {
-              "src": "/media/uxr250-cover.webp",
-              "alt": "Title card: “Assigned, but not aligned?” First-year students receive schedules before they know what fits, or what they can change.",
-              "caption": "",
-              "fit": "contain",
-              "ratio": "2000 / 688",
-              "label": "Image"
-            }
-          ]
+          "body": "A 10-week UX research class project exploring first-year course scheduling at SCAD. First-year students receive their schedules before they know what fits, or what they can change."
         },
         {
           "id": "problem",
@@ -672,7 +663,15 @@
           "hidden": false,
           "body": "The study reframed scheduling support around understanding choices, finding trusted advice and seeing what courses unlock.\n\nThe directions remain untested. Next steps: include students who took no action, and test whether guidance helps students explain a scheduling decision."
         }
-      ]
+      ],
+      "cardCover": {
+        "src": "/media/uxr250-card.webp",
+        "alt": "",
+        "caption": "",
+        "fit": "cover",
+        "ratio": "16 / 10",
+        "label": "Project cover"
+      }
     }
   ]
 }

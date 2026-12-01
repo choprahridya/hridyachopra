@@ -30,6 +30,7 @@
     "workPreview": "cursor",
     "ripples": "off",
     "background": "waterHero",
-    "intro": "none"
+    "intro": "none",
+    "heroFlower": "steel"
   }
 }
