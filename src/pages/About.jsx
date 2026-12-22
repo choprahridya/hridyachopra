@@ -105,18 +105,19 @@ export default function About() {
 
       {/* closing card, matched to the owner's mockup: a wide rounded panel at the very bottom of the page holding a
           large glass flower cut by its left edge, two small flowers rising from its lower edge, a drifting petal,
-          and centred "Have a project in mind?" / "Let's talk." / Email · LinkedIn. It replaces the flower footer here. */}
+          and centred "Hiring a UX intern?" / "Let's talk." / Email · LinkedIn · Resume. It replaces the flower footer here. */}
       <section className="ab2__talk" aria-label="Let’s talk">
         <div className="ab2__fl ab2__fl--big"><Optional><Suspense fallback={null}><SteelBloom variant="corner" /></Suspense></Optional></div>
         <div className="ab2__fl ab2__fl--sm1"><Optional><Suspense fallback={null}><SteelBloom variant="corner" /></Suspense></Optional></div>
         <div className="ab2__fl ab2__fl--sm2"><Optional><Suspense fallback={null}><SteelBloom variant="corner" /></Suspense></Optional></div>
         <svg className="ab2__petal" viewBox="0 0 40 80" aria-hidden="true" focusable="false"><defs><linearGradient id="ab2-petal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c9d8ff" stopOpacity="0.9" /><stop offset="1" stopColor="#4b6fe0" stopOpacity="0.55" /></linearGradient></defs><path d="M20 2 C 34 18, 38 44, 22 78 C 6 50, 4 22, 20 2 Z" fill="url(#ab2-petal)" /><path d="M20 6 C 22 30, 22 52, 22 76" stroke="#e6edff" strokeOpacity="0.6" strokeWidth="1" fill="none" /></svg>
         <div className="ab2__talkText">
-          <p className="ab2__talkKicker">Have a project in mind?</p>
+          <p className="ab2__talkKicker">Hiring a UX intern?</p>
           <p className="ab2__talkTitle"><em>Let’s talk.</em></p>
           <div className="ab2__talkLinks">
             {contact.email && <a className="textlink" href={`mailto:${contact.email}`}>Email <span aria-hidden="true">↗</span></a>}
             {contact.linkedin && <a className="textlink" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>}
+            {contact.resume && <a className="textlink" href={contact.resume} target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a>}
           </div>
         </div>
       </section>

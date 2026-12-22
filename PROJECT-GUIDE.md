@@ -275,3 +275,20 @@ Not yet: owner handover (owner performs the routine actions), Git repository, Ve
 - 2026-12-01 (owner: “remove ‘formerly Xchange’ from the title; it can be a smaller note”): project title “KitabX”, with a small “Formerly Xchange” line under it on its card and case study page (new optional `aka` field). Not committed.
 - 2026-12-01 (owner: “don’t write UXR 250; in the image keep only ‘Assigned, but not aligned?’; under it only the description”): project title “Assigned, but not aligned?” (the case page context still says UXR 250 · UX Research, SCAD); card image shows only the headline; the card hides its title visually (still read by screen readers, hideCardTitle) so under the image there is just the description and tags. Not committed.
 - 2026-12-01 (owner sent a hover example): research card hover reads “UX RESEARCH”, a short rule, then “How first-year students navigate their assigned schedules at SCAD.” (new optional project fields hoverKicker / hoverText). Not committed.
+
+### About card flowers move independently
+- The three steel blooms in the About "Let's talk" card each get their own random tilt, sway speed, turning speed and direction, and a staggered opening, so they no longer move in lockstep (`SteelBloom.jsx`, `corner` variant only; the hero flower is unchanged).
+
+### Portfolio notes (20 Dec 2026): first pass
+- Home: featured is now ixigo, KitabX, Cogniva, UXR 250 (Cogniva replaces Franklin's). Section title is "Work that *connects people.*"
+- KitabX: the case study text says KitabX instead of Xchange; the numbers are from the notes (30,000+ books, $40,000+ saved, 200+ trees, 15.3+ t CO₂, 270,000+ L water); the role line says Claude built the front end; the year tag is "2022 → live in 2026".
+- About card: "Hiring a UX intern?" kicker, and a Resume link next to Email and LinkedIn.
+- Added a `portfolio-build` launch config (vite preview on :4173) for checking the production build.
+- Held back, because they go against earlier choices: the hero status line with "Seeking Summer 2027 internships", "HC" becoming the full name on scroll, and star lines to the big flower.
+- Waiting on content: the KitabX live URL and build story, the ixigo screens and decisions, the UXR 250 role, 3-line summaries, and sketches.
+- Then made the three held-back notes (owner said "Do all three"):
+  - Hero status line: "UX Design student at SCAD · Ex-ixigo intern · Seeking Summer 2027 internships". On phones the items stack, one per line.
+  - Nav: "HC" at the top. Once the big hero name scrolls away (on other pages, after 120px), it crossfades to "Hridya Chopra". `Layout.jsx` uses `.nav__swap`.
+  - Hero star threads are back on (`LINKS = 7`, hero only) at a fainter 0.32 opacity, drawn from nearby stars to the outer petal tips. They are still off on phones.
+- Removed "Ex-ixigo intern" from the hero status line (owner request).
+- Hero status items now stack at every size, with "Seeking Summer 2027 internships" under "UX Design student at SCAD".

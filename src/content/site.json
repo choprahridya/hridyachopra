@@ -30,7 +30,7 @@
     "featured": [
       "ixigo",
       "xchange",
-      "franklins",
+      "cogniva",
       "uxr250"
     ],
     "carousel": {
@@ -43,15 +43,15 @@
       ],
       "emphasis": "",
       "meta": [
-        "UX Design student at SCAD"
+        "UX Design student at SCAD",
+        "Seeking Summer 2027 internships"
       ]
     },
     "workHeading": {
       "lines": [
-        "Thoughtful design",
-        "for real-world"
+        "Work that"
       ],
-      "emphasis": "impact."
+      "emphasis": "connects people."
     },
     "aboutTeaser": {
       "heading": "A curious designer, always asking",
@@ -178,13 +178,13 @@
       "tags": [
         "Product",
         "UI/UX",
-        "2022"
+        "2022 → live in 2026"
       ],
       "meta": {
         "role": "Co-Founder · led design end to end",
         "timeline": "Since May 2022",
         "team": "",
-        "context": "Community book exchange initiative and mobile app"
+        "context": "Community book exchange initiative and live web app"
       },
       "cover": {
         "src": "/media/xchange-xchange-books.webp",
@@ -199,7 +199,7 @@
           "id": "overview",
           "label": "Overview",
           "title": "",
-          "body": "Xchange is a community-driven book exchange platform that makes reading more affordable and sustainable. By enabling people to exchange books instead of buying new ones, it reduces costs, minimizes waste, and extends the life of every book.",
+          "body": "KitabX (formerly Xchange) is a community-driven book exchange platform that makes reading more affordable and sustainable. By enabling people to exchange books instead of buying new ones, it reduces costs, minimizes waste, and extends the life of every book.",
           "hidden": false
         },
         {
@@ -223,21 +223,21 @@
           "id": "solution",
           "label": "Solution",
           "title": "A community-first exchange platform",
-          "body": "Xchange connects nearby readers, allowing them to exchange books instead of purchasing new ones. Users list books they've finished, discover titles available within their community, and arrange swaps, keeping books in circulation instead of letting them collect dust.",
+          "body": "KitabX connects nearby readers, allowing them to exchange books instead of purchasing new ones. Users list books they've finished, discover titles available within their community, and arrange swaps, keeping books in circulation instead of letting them collect dust.",
           "hidden": false
         },
         {
           "id": "role",
           "label": "My role",
           "title": "Co-Founder, leading design end to end",
-          "body": "I co-founded Xchange and led the end-to-end visual design and user experience, from early concept through the mobile app prototype in Figma.",
+          "body": "I co-founded KitabX and led the end-to-end visual design and user experience, from early concept through the Figma prototype. For the live web app, I designed the experience and the design system, and used Claude to build the front end.",
           "hidden": false
         },
         {
           "id": "result",
           "label": "Result",
           "title": "Real impact, measurable growth",
-          "body": "Since launching in May 2022, Xchange has facilitated the exchange of over 25,000 books through community drives and its growing network. The initiative has donated 2,000+ books, helped families save nearly $25,000, preserved approximately 400 trees, and secured funding to support app development. It has also been recognized by Youth Ki Awaaz, Plaksha University, and Youth Ideathon 2023.",
+          "body": "Since launching in May 2022, KitabX has facilitated the exchange of over 30,000 books through community drives and its growing network. The initiative has donated 2,000+ books, helped families save over $40,000, saved 200+ trees, avoided 15.3+ tonnes of CO₂ and saved 270,000+ litres of water, and secured funding to support app development. It has also been recognized by Youth Ki Awaaz, Plaksha University, and Youth Ideathon 2023.",
           "hidden": false,
           "gallery": [
             {
@@ -262,7 +262,7 @@
           "id": "conclusion",
           "label": "Conclusion",
           "title": "Recognition and what comes next",
-          "body": "Xchange continues to evolve as both a social initiative and a digital product. The next phase focuses on expanding the community, improving the exchange experience, and working toward our goal of exchanging one million books by 2028.\n\nOur goal is to Xchange a Million Books by 2028.",
+          "body": "KitabX continues to evolve as both a social initiative and a digital product. The next phase focuses on expanding the community, improving the exchange experience, and working toward our goal of exchanging one million books by 2028.",
           "hidden": false
         }
       ],

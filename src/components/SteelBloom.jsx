@@ -77,6 +77,11 @@ export default function SteelBloom({ variant = 'hero' }) {
   const ref = useRef(null)
   const footer = variant === 'footer'
   const corner = variant === 'corner' // one flower, no stem or sky, peeking in from the page edge
+  // per-instance motion, so several corner flowers on one page don't move in lockstep
+  const cm = corner
+    ? { tilt: (Math.random() - 0.5) * 0.3, sway: 0.3 + Math.random() * 0.5, phase: Math.random() * 6.28,
+        spin: (0.03 + Math.random() * 0.08) * (Math.random() < 0.5 ? -1 : 1), delay: Math.random() * 0.8 }
+    : { tilt: 0, sway: 0, phase: 0, spin: 0, delay: 0 }
 
   useEffect(() => {
     const host = ref.current
@@ -181,7 +186,7 @@ export default function SteelBloom({ variant = 'hero' }) {
     // Hero: after the bloom opens, a few nearby stars draw thin glowing lines to its outer petal tips —
     // separate points becoming connected. Footer: the small flowers are joined by sagging threads of light.
     const linkMat = new THREE.LineBasicMaterial({ color: '#c9d8ff', transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false })
-    const LINKS = 0 // hero star lines switched off (owner: they read as stray lines coming out of the flower); set to 7 to bring back
+    const LINKS = footer || corner ? 0 : 7 // hero: a few nearby stars draw fine threads to the flower's outer petal tips (portfolio notes, Dec 2026)
     const linkGeo = new THREE.BufferGeometry()
     linkGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(Math.max(1, LINKS) * 6), 3))
     const links = new THREE.LineSegments(linkGeo, linkMat); links.frustumCulled = false
@@ -190,7 +195,8 @@ export default function SteelBloom({ variant = 'hero' }) {
     const THREAD_SEG = 18, threadCount = footer ? Math.max(0, garden.length - 1) : 0
     const threadGeo = new THREE.BufferGeometry()
     threadGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(Math.max(1, threadCount) * THREAD_SEG * 6), 3))
-    const threadMat = linkMat.clone(); threadMat.opacity = 0.55; threadMat.depthTest = true
+    const threadMat = linkMat.clone(); threadMat.opacity = 0.55
+    linkMat.opacity = 0.32 // hero star threads stay faint so they read as connections, not stray lines; threadMat.depthTest = true
     const threads = new THREE.LineSegments(threadGeo, threadMat); threads.frustumCulled = false
     if (threadCount) scene.add(threads)
     const a3 = new THREE.Vector3(), b3 = new THREE.Vector3(), s3 = new THREE.Vector3(), n3 = new THREE.Vector3()
@@ -263,6 +269,12 @@ export default function SteelBloom({ variant = 'hero' }) {
           f.lean.rotation.z = -ptr.sx * 0.08 + Math.sin(t * 0.6 + f.phase) * 0.05 + Math.sign(dx) * f.hover * 0.12
           f.place.rotation.z = Math.sin(t * 0.45 + f.phase) * 0.025
           f.spin.rotation.y = f.yaw + t * 0.06
+        } else if (corner) {
+          // each card flower keeps its own tilt, sway rhythm and turning direction
+          f.lean.rotation.x = 0.85 + cm.tilt - ptr.sy * 0.06 + Math.sin(t * cm.sway + cm.phase) * 0.06
+          f.lean.rotation.z = -ptr.sx * 0.06 + Math.sin(t * cm.sway * 0.8 + cm.phase * 1.7) * 0.08
+          f.place.rotation.z = 0.2 + Math.sin(t * cm.sway * 0.6 + cm.phase) * 0.05
+          f.spin.rotation.y += dt * cm.spin
         } else {
           f.lean.rotation.x = 0.85 - ptr.sy * 0.08 + Math.sin(t * 0.4) * 0.015
           f.lean.rotation.z = -ptr.sx * 0.09 + Math.sin(t * 0.33) * 0.02
@@ -273,7 +285,7 @@ export default function SteelBloom({ variant = 'hero' }) {
       if (coreLight) coreLight.intensity = 0.8 + Math.sin(t * 1.6) * 0.15
 
       for (const p of petals) {
-        const e = easeOutBack(clamp01((t - 0.35 - p.delay - p.k * 0.28) / 1.7))
+        const e = easeOutBack(clamp01((t - 0.35 - cm.delay - p.delay - p.k * 0.28) / 1.7))
         // petals whose tip is near the pointer open a little further
         p.hinge.localToWorld(v.copy(p.tip)).project(camera)
         const d = Math.hypot((v.x - ptr.x) * camera.aspect, v.y - ptr.y)

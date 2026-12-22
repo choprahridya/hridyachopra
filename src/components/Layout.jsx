@@ -38,6 +38,19 @@ export default function Layout() {
     window.addEventListener('resize', check)
     return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check) }
   }, [darkHero])
+  // "HC" at the top; once the big hero name has scrolled away (or, on other pages, once you start scrolling)
+  // the monogram becomes the full name, so it's always clear whose work this is
+  const [showFull, setShowFull] = useState(false)
+  useEffect(() => {
+    const check = () => {
+      const big = onHome && document.querySelector('.hero-e__title')
+      setShowFull(big ? big.getBoundingClientRect().bottom < 72 : window.scrollY > 120)
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check) }
+  }, [onHome, pathname])
   const { resume } = site.contact
   const resumeName = `${site.identity.name.replace(/\s+/g, '-')}-Resume.pdf`
   return (
@@ -47,9 +60,10 @@ export default function Layout() {
       {intro && <HeartIntro onDone={endIntro} />}
       <a className="skip" href="#main">Skip to content</a>
       <header className={`nav ${darkHero && overHero ? 'nav--dark' : ''}`}>
-        {/* initials ("HC") on every page */}
-        <Link to="/" className="nav__name" aria-label={`HC, ${site.identity.name} — home`}>
-          <em>{[first, ...rest].map((w) => w[0]).join('')}</em>
+        {/* initials ("HC") at the top of every page, the full name once scrolled */}
+        <Link to="/" className={`nav__name nav__swap ${showFull ? 'is-full' : ''}`} aria-label={`${site.identity.name} — home`}>
+          <em className="nav__swapShort" aria-hidden="true">{[first, ...rest].map((w) => w[0]).join('')}</em>
+          <em className="nav__swapFull" aria-hidden="true">{site.identity.name}</em>
         </Link>
         <nav aria-label="Primary">
           <NavLink to="/work">Work</NavLink>
