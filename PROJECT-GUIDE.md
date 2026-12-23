@@ -306,3 +306,4 @@ Not yet: owner handover (owner performs the routine actions), Git repository, Ve
 - UXR 250: findings are text cards (`section.cards`) three in a row; journey maps two in a row. New section fields: `cards`, `rows`; gallery layouts `half`, `one`.
 - ixigo: text only, with the logo cover, until the owner decides on showing screens. Drafts stay on the owner's computer.
 - Case study header: facts and Problem / What I did / Result are two matching horizontal rows, each with a line on top and the same three columns, no boxes. Keep facts to three per project so the columns line up.
+- Home hero: star-to-flower threads removed for good at the owner's request (code deleted from SteelBloom.jsx). The footer threads stay.
