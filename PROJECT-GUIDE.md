@@ -292,3 +292,17 @@ Not yet: owner handover (owner performs the routine actions), Git repository, Ve
   - Hero star threads are back on (`LINKS = 7`, hero only) at a fainter 0.32 opacity, drawn from nearby stars to the outer petal tips. They are still off on phones.
 - Removed "Ex-ixigo intern" from the hero status line (owner request).
 - Hero status items now stack at every size, with "Seeking Summer 2027 internships" under "UX Design student at SCAD".
+
+### Portfolio notes (22 Dec 2026)
+- KitabX: research board image replaced by `xchange-research-board.webp`, with private details covered.
+- KitabX: "Try KitabX live" button (`project.live`), then-and-now pair, four key screens, labels on the original Figma boards, 400+ trees, goal 1 million books by 2030, Sign In / Sign Up labels corrected.
+- Cogniva: chest screens shown large, robots on blue, square cover corners.
+- Franklin's: text rewritten to match the designs and the team's final presentation; usability results from the response sheet (10 of 10; 4.9/5; 4.9/5). Menu spelling corrected.
+- UXR 250: cards for findings 2 and 3.
+- All case studies: `project.tldr` three-line summary. Gallery layouts `pair` and `phones`; `galleryNote` under a gallery.
+- Phones: case studies are one column again (a later desktop rule was overriding it).
+- Waiting on the owner: UXR 250 role, KitabX "biggest change was ___, because ___".
+- Cogniva chest screens sit side by side (`trio` gallery layout), stacked on phones.
+- UXR 250: findings are text cards (`section.cards`) three in a row; journey maps two in a row. New section fields: `cards`, `rows`; gallery layouts `half`, `one`.
+- ixigo: text only, with the logo cover, until the owner decides on showing screens. Drafts stay on the owner's computer.
+- Case study header: facts and Problem / What I did / Result are two matching horizontal rows, each with a line on top and the same three columns, no boxes. Keep facts to three per project so the columns line up.

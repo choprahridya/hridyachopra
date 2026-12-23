@@ -210,9 +210,9 @@
           "hidden": false,
           "gallery": [
             {
-              "src": "/media/xchange-xhca-1.webp",
-              "alt": "Research board: two personas (a parent and a Grade 9 reader) with their struggles and needs, ideation options, research figures, a WhatsApp message from a resident, and a handwritten survey for the Xchange app.",
-              "caption": "",
+              "src": "/media/xchange-research-board.webp",
+              "alt": "Research board: two personas (a parent and a Grade 9 reader) with their struggles and needs, ideation options, research figures, a WhatsApp message from a resident, and a handwritten survey for the Xchange app with residents’ personal details covered.",
+              "caption": "Original Figma designs, when KitabX was called Xchange.",
               "fit": "cover",
               "ratio": "2000 / 1420",
               "label": "Image"
@@ -234,24 +234,95 @@
           "hidden": false
         },
         {
-          "id": "result",
-          "label": "Result",
-          "title": "Real impact, measurable growth",
-          "body": "Since launching in May 2022, KitabX has facilitated the exchange of over 30,000 books through community drives and its growing network. The initiative has donated 2,000+ books, helped families save over $40,000, saved 200+ trees, avoided 15.3+ tonnes of CO₂ and saved 270,000+ litres of water, and secured funding to support app development. It has also been recognized by Youth Ki Awaaz, Plaksha University, and Youth Ideathon 2023.",
+          "id": "figma-to-live",
+          "label": "Then and now",
+          "title": "From Xchange in Figma to KitabX, live",
+          "body": "",
+          "hidden": false,
+          "layout": "pair",
+          "live": true,
+          "galleryNote": "Designed in Figma as Xchange, now live as KitabX.",
+          "gallery": [
+            {
+              "src": "/media/xchange-screen-home.webp",
+              "alt": "Xchange home screen designed in Figma: search bar, then Romance and Fiction books in rows, in navy and white.",
+              "caption": "Xchange, Figma design",
+              "fit": "cover",
+              "ratio": "576 / 1254",
+              "label": "Image"
+            },
+            {
+              "src": "/media/kitabx-discover.webp",
+              "alt": "KitabX Discover screen in the live app: location picker, search by title, author or ISBN, filters, and a grid of books available near you, in cream and green.",
+              "caption": "KitabX, live today",
+              "fit": "cover",
+              "ratio": "936 / 2026",
+              "label": "Image"
+            }
+          ]
+        },
+        {
+          "id": "key-screens",
+          "label": "Key screens",
+          "title": "",
+          "body": "",
+          "hidden": false,
+          "layout": "phones",
+          "galleryNote": "Original Figma designs, when KitabX was called Xchange.",
+          "gallery": [
+            {
+              "src": "/media/xchange-screen-filter.webp",
+              "alt": "Xchange filter: distance slider, language, and genre tags.",
+              "caption": "Filter by distance",
+              "fit": "cover",
+              "ratio": "576 / 1254",
+              "label": "Image"
+            },
+            {
+              "src": "/media/xchange-screen-book.webp",
+              "alt": "Xchange book page: cover, rating, description, and a Get Connected button costing 1 credit.",
+              "caption": "Book details",
+              "fit": "cover",
+              "ratio": "576 / 1254",
+              "label": "Image"
+            },
+            {
+              "src": "/media/xchange-screen-list.webp",
+              "alt": "Xchange List Your Book form: cover upload, title, description and author.",
+              "caption": "List a book",
+              "fit": "cover",
+              "ratio": "576 / 1254",
+              "label": "Image"
+            },
+            {
+              "src": "/media/xchange-screen-mybooks.webp",
+              "alt": "Xchange My Books: a list of the reader’s own books with edit and delete, and how many people are interested.",
+              "caption": "My books",
+              "fit": "cover",
+              "ratio": "576 / 1254",
+              "label": "Image"
+            }
+          ]
+        },
+        {
+          "id": "design-system",
+          "label": "Design system",
+          "title": "",
+          "body": "",
           "hidden": false,
           "gallery": [
             {
               "src": "/media/xchange-frame-3.webp",
               "alt": "Xchange style guide (Inter typography, a navy primary colour #0F2961 with orange accent, and icon set) next to the app site map from splash screen to chat.",
-              "caption": "",
+              "caption": "Original Figma designs, when KitabX was called Xchange.",
               "fit": "cover",
               "ratio": "2000 / 1420",
               "label": "Image"
             },
             {
-              "src": "/media/xchange-frame-4.webp",
+              "src": "/media/xchange-ui-board.webp",
               "alt": "Sixteen Xchange UI screens, including splash, onboarding, sign up and sign in, home, notifications, profile, search, book overview, chat, favourites and My Books.",
-              "caption": "",
+              "caption": "Original Figma designs, when KitabX was called Xchange.",
               "fit": "cover",
               "ratio": "2000 / 1420",
               "label": "Image"
@@ -259,23 +330,39 @@
           ]
         },
         {
+          "id": "result",
+          "label": "Result",
+          "title": "Real impact, measurable growth",
+          "body": "Since launching in May 2022, KitabX has facilitated the exchange of over 30,000 books through community drives and its growing network. The initiative has donated 2,000+ books, helped families save over $40,000, saved 400+ trees, avoided 15.3+ tonnes of CO₂ and saved 270,000+ litres of water, and secured funding to support app development. It has also been recognized by Youth Ki Awaaz, Plaksha University, and Youth Ideathon 2023.",
+          "hidden": false
+        },
+        {
           "id": "conclusion",
           "label": "Conclusion",
           "title": "Recognition and what comes next",
-          "body": "KitabX continues to evolve as both a social initiative and a digital product. The next phase focuses on expanding the community, improving the exchange experience, and working toward our goal of exchanging one million books by 2028.",
+          "body": "KitabX continues to evolve as both a social initiative and a digital product. The next phase focuses on expanding the community, improving the exchange experience, and working toward our goal of exchanging 1 million books by 2030.",
           "hidden": false
         }
       ],
       "cardHover": {
-        "src": "/media/xchange-hover.webp",
+        "src": "/media/xchange-ui-board.webp",
         "alt": "",
         "caption": "",
         "fit": "cover",
-        "ratio": "16 / 10",
+        "ratio": "2000 / 1420",
         "label": "Card hover image"
       },
       "badge": "Live web app",
-      "aka": "Formerly Xchange"
+      "aka": "Formerly Xchange",
+      "live": {
+        "label": "Try KitabX live",
+        "url": "https://kitabx.com"
+      },
+      "tldr": {
+        "problem": "Children outgrow books quickly. Many families struggle to keep buying, while finished books sit unused.",
+        "did": "Co-founded it, led the design from research to Figma, then used Claude to build the front end.",
+        "result": "30,000+ books exchanged, $40,000+ saved by families, and a live web app."
+      }
     },
     {
       "id": "franklins",
@@ -294,7 +381,7 @@
       "meta": {
         "role": "UX Designer · led the menu page redesign",
         "timeline": "2026",
-        "team": "Collaborated with teammates on the remaining pages",
+        "team": "Team of 5 · collaborated with teammates on the remaining pages",
         "context": ""
       },
       "cover": {
@@ -310,14 +397,14 @@
           "id": "overview",
           "label": "Overview",
           "title": "",
-          "body": "A full UX and visual redesign of Franklin's restaurant website, improving navigation, menu hierarchy, and the mobile experience while preserving the restaurant's warm, welcoming identity.",
+          "body": "A redesign of Franklin's website and online ordering that helps first-time visitors know what to expect, while keeping the café's warm, welcoming identity.",
           "hidden": false
         },
         {
           "id": "problem",
           "label": "Problem",
           "title": "A website that didn't reflect the experience",
-          "body": "Franklin's is a beloved local restaurant with a warm, welcoming atmosphere, but its website felt cluttered and difficult to navigate. Customers struggled to find the menu, make reservations, and learn about the restaurant, while the mobile experience lacked usability and visual consistency.",
+          "body": "Franklin's has a warm in-store experience, but its website didn't prepare people for it. Practical information was hard to find, so first-time visitors formed expectations before arriving and relied on staff to fill the gaps.",
           "hidden": false,
           "gallery": [
             {
@@ -341,19 +428,19 @@
         {
           "id": "solution",
           "label": "Solution",
-          "title": "Clarity and warmth in every interaction",
-          "body": "The redesign simplified the experience into three primary actions: view the menu, make a reservation, and explore the restaurant's story. A warmer visual language, improved typography, and a mobile-first layout created a more intuitive experience, while a streamlined reservation flow reduced friction.",
+          "title": "Clear information first, then an easy order",
+          "body": "The home page now shows key information earlier. Navigation follows what people come to do: see the menu, order, learn about the café or get in touch. Online ordering became a guided, step-by-step flow from choosing an item to confirmation.",
           "hidden": false
         },
         {
           "id": "role",
           "label": "My role",
           "title": "UX Designer",
-          "body": "Led the redesign of the menu page, improving navigation, content hierarchy, and mobile usability, while collaborating on the design and refinement of the remaining website pages to create a cohesive user experience.",
+          "body": "Led the redesign of the menu page, improving navigation and content hierarchy, and worked with teammates on the remaining pages to keep the experience cohesive.",
           "hidden": false,
           "gallery": [
             {
-              "src": "/media/franklins-menu.webp",
+              "src": "/media/franklins-menu-page.webp",
               "alt": "Redesigned Franklin's menu page: a Brunch section in two columns listing dishes with descriptions and prices.",
               "caption": "",
               "fit": "cover",
@@ -373,25 +460,30 @@
         {
           "id": "result",
           "label": "Result",
-          "title": "A simpler, more intuitive user experience",
-          "body": "The redesigned experience makes it easier for users to browse the menu, book a table, and explore the restaurant with fewer steps and clearer navigation. The mobile-first approach improves accessibility and creates a more seamless experience across devices.",
+          "title": "Tested with 10 people",
+          "body": "We asked 10 people to order a customised cappuccino on the prototype, from discovery to checkout. All 10 said they completed it easily. On average they rated finding “Order Online” 4.9 out of 5, and the path from drink to checkout 4.9 out of 5.\n\nThe prototype only covered one product, so this shows the flow works, not that the whole menu does.",
           "hidden": false
         },
         {
           "id": "conclusion",
           "label": "Conclusion",
-          "title": "Building on the experience",
-          "body": "This redesign demonstrates how thoughtful UX and visual design can transform a restaurant's digital presence. Future iterations could introduce online ordering, loyalty features, and accessibility improvements while maintaining Franklin's warm and welcoming identity.",
+          "title": "What comes next",
+          "body": "Next steps are testing more of the menu, designing the mobile layout and improving accessibility.",
           "hidden": false
         }
       ],
       "cardHover": {
-        "src": "/media/franklins-menu.webp",
+        "src": "/media/franklins-menu-page.webp",
         "alt": "",
         "caption": "",
         "fit": "cover",
         "ratio": "16 / 10",
         "label": "Card hover image"
+      },
+      "tldr": {
+        "problem": "First-time visitors reached Franklin’s without knowing how the café works, because its website didn’t tell them.",
+        "did": "Led the menu page redesign, in a team of five.",
+        "result": "All 10 people in our usability test ordered a coffee from start to checkout easily."
       }
     },
     {
@@ -409,13 +501,13 @@
         "2026"
       ],
       "meta": {
-        "role": "UX Designer",
+        "role": "UX Designer · team of 4",
         "timeline": "2026",
-        "team": "Team of 4",
+        "team": "",
         "context": "SCAD StartUp Competition · 3rd place"
       },
       "cover": {
-        "src": "/media/cogniva-cover.webp",
+        "src": "/media/cogniva-cover-2.webp",
         "alt": "Cogniva logo: a friendly robot face beside the name Cogniva and the tagline \"Care meets Companionship\".",
         "caption": "",
         "fit": "cover",
@@ -452,22 +544,56 @@
           "hidden": false,
           "gallery": [
             {
-              "src": "/media/cogniva-robot-1.webp",
+              "src": "/media/cogniva-robot-playing.webp",
               "alt": "The Cogniva robot with a smiling screen face; its chest display shows Now Playing: Glenn Miller – Moonlight Serenade with a Pause button.",
               "caption": "",
               "fit": "cover",
-              "ratio": "1518 / 2000",
+              "ratio": "1398 / 1590",
               "label": "Image"
             },
             {
-              "src": "/media/cogniva-robot-2.webp",
+              "src": "/media/cogniva-robot-connect.webp",
               "alt": "The Cogniva robot; its chest display reads \"Connection found! You and George both love dancing to 1950s Jazz. Would you like to share a dance with him?\" with YES! and Maybe Later buttons.",
               "caption": "",
               "fit": "cover",
-              "ratio": "1518 / 2000",
+              "ratio": "1398 / 1590",
               "label": "Image"
             }
           ]
+        },
+        {
+          "id": "screens",
+          "label": "Chest screens",
+          "title": "The screens residents would use",
+          "body": "",
+          "hidden": false,
+          "gallery": [
+            {
+              "src": "/media/cogniva-screen-listen.webp",
+              "alt": "Cogniva chest screen. Connection Found: Maria, you and Max both listen to Glenn Miller. Would you like to listen together? Buttons: Yes, Maybe Later.",
+              "caption": "An invitation based on a shared interest",
+              "fit": "cover",
+              "ratio": "1600 / 1078",
+              "label": "Image"
+            },
+            {
+              "src": "/media/cogniva-screen-dance.webp",
+              "alt": "Cogniva chest screen. Connection Found: You and George both love dancing to 1950s Jazz. Would you like to share a dance with him? Buttons: Yes, Maybe Later.",
+              "caption": "Yes or Maybe Later",
+              "fit": "cover",
+              "ratio": "1600 / 1078",
+              "label": "Image"
+            },
+            {
+              "src": "/media/cogniva-screen-playing.webp",
+              "alt": "Cogniva chest screen. Now Playing: Glenn Miller, Moonlight Serenade, with a large Pause button.",
+              "caption": "Now playing, with one large control",
+              "fit": "cover",
+              "ratio": "1600 / 1078",
+              "label": "Image"
+            }
+          ],
+          "layout": "trio"
         },
         {
           "id": "result",
@@ -491,6 +617,11 @@
         "fit": "cover",
         "ratio": "16 / 10",
         "label": "Card hover image"
+      },
+      "tldr": {
+        "problem": "Limited social contact leaves many nursing home residents isolated, and staff are stretched.",
+        "did": "User research, user flows, interfaces and Figma prototypes, in a team of four.",
+        "result": "3rd place and a $2,000 scholarship at the SCAD StartUp Competition."
       }
     },
     {
@@ -550,7 +681,12 @@
           "body": "Screens were designed to follow ixigo’s existing design system, keeping the new flow visually and interactionally consistent with the rest of the product.",
           "hidden": false
         }
-      ]
+      ],
+      "tldr": {
+        "problem": "Riders had to open the app to check on their airport cab.",
+        "did": "Designed the airport cab booking flow and Live Activity notifications, from wireframes to high fidelity.",
+        "result": "High-fidelity screens ready for handoff, within ixigo’s design system."
+      }
     },
     {
       "id": "uxr250",
@@ -607,15 +743,39 @@
           "label": "Findings",
           "title": "Three things the research showed",
           "hidden": false,
-          "body": "01 · Choices were unclear. 37 of 101 respondents wanted earlier guidance on when and how to change their schedule. Make choices visible before options narrow.\n\n02 · Different questions, different sources. Students turn to the degree planner for prerequisites, advisors for schedule changes and peers for course experiences. In one interview, a student used the degree planner for prerequisites and peers for course-order advice. Connect reliable advice to each student’s concern.\n\n03 · Timing shapes what a course unlocks. 67% of upperclass respondents (34 of 51) wanted sequencing guidance earlier: skills lead to portfolio confidence, which leads to future opportunities.",
-          "gallery": [
+          "body": "Each finding points to a change in how guidance is given.",
+          "cards": [
             {
-              "src": "/media/uxr250-finding-1.webp",
-              "alt": "Finding 01, Choices were unclear: 37 of 101 respondents wanted earlier guidance on when and how to change. Make choices visible before options narrow.",
-              "caption": "",
-              "fit": "contain",
-              "ratio": "2000 / 586",
-              "label": "Image"
+              "title": "01 / Choices were unclear.",
+              "big": "37/101",
+              "text": "wanted earlier guidance on when and how to change.",
+              "strong": "Make choices visible before options narrow."
+            },
+            {
+              "title": "02 / Different questions. Different sources.",
+              "items": [
+                [
+                  "Degree planner",
+                  "Prerequisites"
+                ],
+                [
+                  "Advisors",
+                  "Schedule changes"
+                ],
+                [
+                  "Peers",
+                  "Course experiences"
+                ]
+              ],
+              "strong": "Connect reliable advice to each student’s concern.",
+              "note": "Interview evidence: one student used the degree planner for prerequisites and peers for course-order advice."
+            },
+            {
+              "title": "03 / Timing shapes what a course unlocks.",
+              "big": "67%",
+              "text": "of upperclass respondents wanted sequencing guidance earlier.",
+              "note": "34 of 51 upperclass respondents",
+              "strong": "Skills → Portfolio confidence → Future opportunities"
             }
           ]
         },
@@ -627,7 +787,7 @@
           "body": "Team research artifacts. First-years need clear choices; upperclass students need flexible course plans.",
           "gallery": [
             {
-              "src": "/media/uxr250-journey-first-year.webp",
+              "src": "/media/uxr250-journey-first-year-2.webp",
               "alt": "First-year journey map across awareness, consideration, acquisition, service and loyalty: students open the schedule and assume it’s set, check reviews and ask friends, keep the schedule, work out the real workload, and get ready for next quarter. Pain points include no reason given for classes, scattered information, change depending on who you know, the real schedule only visible after the quarter begins, and sequencing that matters in hindsight.",
               "caption": "",
               "fit": "contain",
@@ -635,14 +795,15 @@
               "label": "Image"
             },
             {
-              "src": "/media/uxr250-journey-upperclass.webp",
+              "src": "/media/uxr250-journey-upperclass-2.webp",
               "alt": "Upperclassmen journey map: students build a quarter-by-quarter plan, check reviews, register the second sections open, juggle classes, jobs and clubs, and move courses off the guide. Pain points include advisors giving conflicting answers, ratings that don’t predict fit, sections filling fast, hard classes stacking up, and following the guide backfiring.",
               "caption": "",
               "fit": "contain",
-              "ratio": "2000 / 1156",
+              "ratio": "2000 / 1288",
               "label": "Image"
             }
-          ]
+          ],
+          "layout": "half"
         },
         {
           "id": "hmw",
@@ -676,7 +837,13 @@
       },
       "hideCardTitle": true,
       "hoverKicker": "UX Research",
-      "hoverText": "How first-year students navigate their assigned schedules at SCAD."
+      "hoverText": "How first-year students navigate their assigned schedules at SCAD.",
+      "tldr": {
+        "problem": "First-year students get a schedule before they know what fits, then have five business days to change it.",
+        "did": "As a team of four: 101 survey responses, 12 interviews and affinity mapping.",
+        "result": "Three findings and a brief for earlier, clearer guidance. The ideas are still untested.",
+        "didLabel": "What we did"
+      }
     }
   ]
 }

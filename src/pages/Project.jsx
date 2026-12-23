@@ -17,6 +17,16 @@ const META = [
   ['context', 'Context'],
 ]
 
+// "Try it live" button, for projects with a public URL (project.live)
+const LiveLink = ({ live }) => (
+  <a className="case__live" href={live.url} target="_blank" rel="noreferrer">{live.label} <span aria-hidden="true">↗</span></a>
+)
+
+const TLDR = [['problem', 'Problem'], ['did', 'What I did'], ['result', 'Result']]
+
+// the visible caption comes first so voice control can match it
+const zoomLabel = (m) => [m.caption, `Open image full size${m.alt ? `: ${m.alt}` : ''}`].filter(Boolean).join('. ');
+
 export default function Project() {
   const { slug } = useParams()
   const { site, preview } = useContent()
@@ -53,10 +63,14 @@ export default function Project() {
     <article className="case">
       <header className="wrap case__head">
         <Reveal><Link to="/work" className="textlink back"><span aria-hidden="true">←</span> All work</Link></Reveal>
+        <div className="case__top">
+        <div className="case__lead">
         <Reveal as="p" className="eyebrow" delay={60}>UX case study · {p.tags.join(' · ')}</Reveal>
         <Reveal as="h1" className={`case__title ${p.scaffold ? 'is-draft' : ''}`} delay={120}>{p.title}</Reveal>
         {p.aka && <Reveal as="p" className="case__aka" delay={160}>{p.aka}</Reveal>}
         <Reveal delay={180}><Copy value={p.summary} className="lede case__sum" /></Reveal>
+        {p.live && <Reveal delay={200}><LiveLink live={p.live} /></Reveal>}
+        </div>
         <Reveal as="dl" className="case__meta" delay={240}>
           {META.filter(([k]) => p.meta[k]).map(([k, label]) => (
             <div key={k}>
@@ -65,6 +79,14 @@ export default function Project() {
             </div>
           ))}
         </Reveal>
+        </div>
+        {p.tldr && (
+          <Reveal as="dl" className="case__tldr" delay={280}>
+            {TLDR.filter(([k]) => p.tldr[k]).map(([k, label]) => (
+              <div key={k}><dt>{(k === 'did' && p.tldr.didLabel) || label}</dt><dd>{p.tldr[k]}</dd></div>
+            ))}
+          </Reveal>
+        )}
       </header>
 
       <Reveal className="wrap case__cover">
@@ -91,21 +113,44 @@ export default function Project() {
                   <h2 className="h3 case__secTitle">{s.title}</h2>
                 </Reveal>
               ) : <Reveal as="h2" className="h3">{s.label}</Reveal>}
-              <Reveal delay={80} className="case__text">
-                {String(s.body || '').split(/\n\s*\n/).map((para, i) => <Copy key={i} value={para.trim()} />)}
-              </Reveal>
+              {s.body && (
+                <Reveal delay={80} className="case__text">
+                  {String(s.body).split(/\n\s*\n/).map((para, i) => <Copy key={i} value={para.trim()} />)}
+                </Reveal>
+              )}
+              {s.rows?.length > 0 && (
+                <Reveal as="dl" className="case__rows" delay={100}>
+                  {s.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                </Reveal>
+              )}
+              {s.cards?.length > 0 && (
+                <Reveal className="case__cards" delay={100}>
+                  {s.cards.map((c) => (
+                    <div key={c.title} className="fcard">
+                      <h3 className="fcard__title">{c.title}</h3>
+                      {c.big && <p className="fcard__big">{c.big}</p>}
+                      {c.items && <dl className="fcard__items">{c.items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+                      {c.text && <p>{c.text}</p>}
+                      {c.note && <p className="fcard__note">{c.note}</p>}
+                      {c.strong && <p className="fcard__strong">{c.strong}</p>}
+                    </div>
+                  ))}
+                </Reveal>
+              )}
               {s.media && (
                 <Reveal delay={120}>{s.media.src
-                  ? <button type="button" className="case__zoom" onClick={() => openZoom(s.media)} aria-label={`Open image full size${s.media.alt ? `: ${s.media.alt}` : ''}`}><MediaSlot media={s.media} /><span className="case__zoomHint" aria-hidden="true">⤢</span></button>
+                  ? <button type="button" className="case__zoom" onClick={() => openZoom(s.media)} aria-label={zoomLabel(s.media)}><MediaSlot media={s.media} /><span className="case__zoomHint" aria-hidden="true">⤢</span></button>
                   : <MediaSlot media={s.media} />}</Reveal>
               )}
               {s.gallery?.length > 0 && (
-                <Reveal delay={120} className={`case__gallery ${s.gallery.length === 1 || s.gallery.every(isWide) ? 'is-single' : ''}`}>
+                <Reveal delay={120} className={`case__gallery ${s.layout ? `is-${s.layout}` : s.gallery.length === 1 || s.gallery.every(isWide) ? 'is-single' : ''}`}>
                   {s.gallery.map((m, i) => m.src
-                    ? <button key={i} type="button" className="case__zoom" onClick={() => openZoom(m)} aria-label={`Open image full size${m.alt ? `: ${m.alt}` : ''}`}><MediaSlot media={m} /><span className="case__zoomHint" aria-hidden="true">⤢</span></button>
+                    ? <button key={i} type="button" className="case__zoom" onClick={() => openZoom(m)} aria-label={zoomLabel(m)}><MediaSlot media={m} /><span className="case__zoomHint" aria-hidden="true">⤢</span></button>
                     : <MediaSlot key={i} media={m} />)}
                 </Reveal>
               )}
+              {s.galleryNote && <p className="case__note">{s.galleryNote}</p>}
+              {s.live && p.live && <div><LiveLink live={p.live} /></div>}
             </section>
           ))}
         </div>

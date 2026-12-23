@@ -61,7 +61,7 @@ export default function Layout() {
       <a className="skip" href="#main">Skip to content</a>
       <header className={`nav ${darkHero && overHero ? 'nav--dark' : ''}`}>
         {/* initials ("HC") at the top of every page, the full name once scrolled */}
-        <Link to="/" className={`nav__name nav__swap ${showFull ? 'is-full' : ''}`} aria-label={`${site.identity.name} — home`}>
+        <Link to="/" className={`nav__name nav__swap ${showFull ? 'is-full' : ''}`} aria-label={`${showFull ? '' : `${first[0]}${rest.map((w) => w[0]).join('')} `}${site.identity.name} — home`}>
           <em className="nav__swapShort" aria-hidden="true">{[first, ...rest].map((w) => w[0]).join('')}</em>
           <em className="nav__swapFull" aria-hidden="true">{site.identity.name}</em>
         </Link>

@@ -872,7 +872,6 @@ body, .nav nav a, .nav--dark nav a, .hero-e__dot, .accent-dot, .closing__title e
 @media (min-width: 1200px) { .pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
 
 /* Case study side navigation: larger, and held in the vertical middle of the screen while you scroll (owner) */
-.case__body { grid-template-columns: 240px minmax(0, 1fr); }
 .case__toc ol { top: max(96px, calc(50vh - var(--toc-h, 300px) / 2)); transform: none; gap: 16px; border-left: 2px solid rgba(255, 255, 255, 0.25); }
 .case__toc a { font-size: 1.05rem; line-height: 1.4; padding-left: 18px; margin-left: -2px; border-left: 2px solid transparent; color: #FFFFFF; opacity: 0.6; transition: opacity 0.25s, border-color 0.25s, padding 0.4s var(--ease-out); }
 .case__toc a:hover { opacity: 1; }
@@ -1087,3 +1086,56 @@ body, .nav nav a, .nav--dark nav a, .hero-e__dot, .accent-dot, .closing__title e
 /* hero status: each item on its own line at every size ("Seeking…" sits under "UX Design student at SCAD") */
 .hero-e__status { flex-direction: column; gap: 2px; }
 .hero-e__status .sep { display: none; }
+
+/* case studies: three-line summary, live button, and phone-screen galleries */
+.case__tldr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 12px 0 0; padding: 24px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: var(--radius); }
+.case__tldr dt { font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; opacity: 0.8; }
+.case__tldr dd { margin: 0; line-height: 1.5; }
+.case__live { display: inline-flex; gap: 8px; align-items: center; padding: 12px 22px; border-radius: 999px; background: #fff; color: #0A1633; font-weight: 500; text-decoration: none; transition: background 0.25s; }
+.case__live:hover { background: #C9D8FF; }
+.case__live:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.case__note { margin: 0; font-size: 1rem; }
+.case__gallery.is-phones { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.case__gallery.is-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; gap: 24px; align-items: start; }
+.case__section .case__gallery { padding-bottom: 8px; }
+@media (max-width: 760px) {
+  .case__tldr { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
+  .case__gallery.is-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case__gallery.is-pair { gap: 14px; }
+}
+.case__zoom { font: inherit; color: inherit; } /* buttons do not inherit type by default; keeps image captions in the site font */
+/* three landscape screens in a row (Cogniva chest screens); stacked on phones so they stay readable */
+.case__gallery.is-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .case__gallery.is-trio { grid-template-columns: 1fr; } }
+/* two images per row (journey maps, ixigo trip states), and a single medium image */
+.case__gallery.is-half { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.case__gallery.is-one { grid-template-columns: minmax(0, 480px); }
+/* finding cards: real text in the style of the research boards, three in a row */
+.case__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.fcard { display: flex; flex-direction: column; gap: 14px; padding: 24px 22px; border-radius: var(--radius); background: #fff; color: #16171F; line-height: 1.45; }
+.fcard p, .fcard dl, .fcard dd { margin: 0; color: #16171F; }
+.fcard__title { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.3; color: #16171F; }
+.fcard .fcard__big { font-size: clamp(2.6rem, 4.4vw, 3.8rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: #2A3DFC; }
+.fcard .fcard__strong { margin-top: auto; padding-top: 6px; font-weight: 600; color: #2A3DFC; }
+.fcard .fcard__note { font-size: 0.95rem; color: #555866; }
+.fcard__items { display: grid; gap: 10px; }
+.fcard__items dt { font-weight: 600; color: #2A3DFC; }
+.fcard .fcard__items dd { color: #555866; }
+/* stage-by-stage table */
+.case__rows { margin: 0; max-width: 760px; }
+.case__rows > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.case__rows dt { font-weight: 500; }
+.case__rows dd { margin: 0; }
+@media (max-width: 1000px) { .case__cards { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .case__gallery.is-half { grid-template-columns: 1fr; }
+  .case__rows > div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* case study header: two matching rows (facts, then Problem / Did / Result), each a line on top and the same three columns */
+.case__top, .case__lead { display: grid; gap: 18px; }
+.case__lead { justify-items: start; }
+.case__meta, .case__tldr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(28px, 4vw, 56px); margin: 22px 0 0; padding: 24px 0 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.28); border-radius: 0; }
+.case__meta dt, .case__tldr dt { margin: 0 0 8px; font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: #B9C6EE; opacity: 1; }
+.case__meta dd, .case__tldr dd { margin: 0; font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.45; }
+@media (max-width: 760px) { .case__meta, .case__tldr { grid-template-columns: 1fr; gap: 18px; padding: 22px 0 0; } }
